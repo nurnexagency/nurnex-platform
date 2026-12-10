@@ -26,14 +26,22 @@ export default function SchedulePage() {
     const preferred = `${day} ${clock} ${tz}`.trim();
     data.set("preferred_time", preferred);
     data.set("form-name", FORM_NAME);
-    const payload = {
-      name: String(data.get("name") || "").trim(),
-      company: String(data.get("company") || "").trim(),
-      preferred_time: preferred,
-      contact: String(data.get("contact") || "").trim(),
-      _subject: "Nurnex discovery call request",
-      _template: "table",
-    };
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+    const notify = accessKey
+      ? fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: accessKey,
+            subject: "Nurnex discovery call request",
+            from_name: "nurnex.com /schedule",
+            name: String(data.get("name") || "").trim(),
+            company: String(data.get("company") || "").trim(),
+            preferred_time: preferred,
+            contact: String(data.get("contact") || "").trim(),
+          }),
+        }).catch(() => null)
+      : Promise.resolve(null);
     setStatus("sending");
     try {
       const [netlifyRes] = await Promise.all([
@@ -42,12 +50,7 @@ export default function SchedulePage() {
           headers: { "Content-Type": "application/x-www-form-urlencoded" },
           body: new URLSearchParams(data as unknown as Record<string, string>).toString(),
         }),
-        // Free inbox alert (Netlify email notify is Pro). First real submit confirms consulting@.
-        fetch("https://formsubmit.co/ajax/consulting@nurnex.com", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(payload),
-        }).catch(() => null),
+        notify,
       ]);
       if (!netlifyRes.ok) throw new Error(String(netlifyRes.status));
       form.reset();
