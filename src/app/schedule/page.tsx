@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import Link from "next/link";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
@@ -8,17 +8,22 @@ import SiteFooter from "@/components/site-footer";
 const FORM_NAME = "discovery-call";
 
 const inputClass =
-  "w-full bg-ink-navy/60 border border-white/10 rounded-lg px-4 py-3 text-sm text-white placeholder:text-muted/60 focus:outline-none focus:border-copper/60 focus:ring-1 focus:ring-copper/40 transition-colors";
+  "w-full bg-ink-navy/60 border border-white/10 rounded-lg px-4 py-3 text-sm text-white placeholder:text-muted/60 focus:outline-none focus:border-copper/60 focus:ring-1 focus:ring-copper/40 transition-colors [color-scheme:dark]";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
 export default function SchedulePage() {
   const [status, setStatus] = useState<Status>("idle");
+  const minDate = useMemo(() => new Date().toISOString().slice(0, 10), []);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
+    const day = String(data.get("preferred_date") || "").trim();
+    const clock = String(data.get("preferred_clock") || "").trim();
+    const tz = String(data.get("timezone") || "").trim();
+    data.set("preferred_time", `${day} ${clock} ${tz}`.trim());
     data.set("form-name", FORM_NAME);
     setStatus("sending");
     try {
@@ -47,7 +52,7 @@ export default function SchedulePage() {
             Book a short call
           </h1>
           <p className="text-muted text-sm sm:text-base text-center mb-10 leading-relaxed">
-            Three fields. We confirm by email or WhatsApp.
+            Pick a day and time. We confirm by email or WhatsApp.
           </p>
 
           <div className="bg-card-bg border border-white/10 rounded-2xl p-6 sm:p-8">
@@ -71,6 +76,7 @@ export default function SchedulePage() {
                 className="space-y-5"
               >
                 <input type="hidden" name="form-name" value={FORM_NAME} />
+                <input type="hidden" name="preferred_time" value="" />
                 <p className="hidden">
                   <label>
                     Don’t fill this out: <input name="bot-field" />
@@ -91,16 +97,43 @@ export default function SchedulePage() {
                   <input name="company" required autoComplete="organization" className={inputClass} />
                 </label>
 
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <label className="block">
+                    <span className="block text-xs text-muted mb-1.5 tracking-wide">
+                      Preferred day <span className="text-copper">*</span>
+                    </span>
+                    <input
+                      type="date"
+                      name="preferred_date"
+                      required
+                      min={minDate}
+                      className={inputClass}
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="block text-xs text-muted mb-1.5 tracking-wide">
+                      Preferred time <span className="text-copper">*</span>
+                    </span>
+                    <input
+                      type="time"
+                      name="preferred_clock"
+                      required
+                      step={900}
+                      className={inputClass}
+                    />
+                  </label>
+                </div>
+
                 <label className="block">
                   <span className="block text-xs text-muted mb-1.5 tracking-wide">
-                    Preferred day &amp; time <span className="text-copper">*</span>
+                    Time zone <span className="text-copper">*</span>
                   </span>
-                  <input
-                    name="preferred_time"
-                    required
-                    placeholder="e.g. Tue 16 Dec, 11:00 Dubai"
-                    className={inputClass}
-                  />
+                  <select name="timezone" required defaultValue="Dubai (GST, UTC+4)" className={inputClass}>
+                    <option value="Dubai (GST, UTC+4)">Dubai (GST, UTC+4)</option>
+                    <option value="Istanbul (TRT, UTC+3)">Istanbul (TRT, UTC+3)</option>
+                    <option value="Boston (ET, UTC-5/-4)">Boston (ET)</option>
+                    <option value="London (GMT/BST)">London (GMT/BST)</option>
+                  </select>
                 </label>
 
                 <label className="block">
