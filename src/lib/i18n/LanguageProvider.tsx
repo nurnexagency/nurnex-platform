@@ -24,7 +24,7 @@ type Ctx = {
 const LanguageContext = createContext<Ctx | null>(null);
 
 function isLocale(v: string | null): v is Locale {
-  return !!v && ["en", "az", "ru", "tr", "ar"].includes(v);
+  return !!v && ["en", "az", "ru", "tr", "ar", "de", "es"].includes(v);
 }
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {

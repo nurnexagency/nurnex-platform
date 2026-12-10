@@ -1,4 +1,4 @@
-export type HomeLocale = "en" | "az" | "ru" | "tr" | "ar";
+export type HomeLocale = "en" | "az" | "ru" | "tr" | "ar" | "de" | "es";
 
 export type ServiceCardId =
   | "discovery"
@@ -3289,4 +3289,1256 @@ const ar: HomeDict = {
   }
 };
 
-export const homepage: Record<HomeLocale, HomeDict> = { en, az, ru, tr, ar };
+const de: HomeDict = {
+  common: {
+    motto: "Finden Sie Ihren wahren Norden.",
+    learnMore: "Mehr erfahren →",
+    built: "Umgesetzt",
+    liveProduct: "Live-Produkt",
+    confidential: "Vertraulich",
+    ongoingSupport: "Laufender Microsoft-Support",
+    seeDetails: "Details anzeigen",
+    partnerPortal: "Partnerportal"
+  },
+  about: {
+    eyebrow: "Unser Vorsprung",
+    title: "Warum Nurnex",
+    stats: [
+      {
+        value: "5",
+        label: "Regionale Hubs"
+      },
+      {
+        value: "15",
+        label: "Service-Linien"
+      },
+      {
+        value: "5",
+        label: "Branchen"
+      },
+      {
+        value: "1",
+        label: "US-Hauptsitz"
+      }
+    ],
+    values: [
+      {
+        title: "US-Enterprise-Qualität — governierte Datenmodelle, saubere Security und skalierbare Grundlagen — ohne Big-4-Overhead.",
+        desc: "US-Enterprise-Qualität — governierte Datenmodelle, saubere Security und skalierbare Grundlagen — ohne Big-4-Overhead."
+      },
+      {
+        title: "Power BI, Power Platform, Azure, KI und Machine Learning sowie Legacy-Modernisierung — plus Websites und iOS- & Android-Apps, wenn Sie den vollen Stack brauchen.",
+        desc: "Power BI, Power Platform, Azure, AI and machine learning, and legacy modernization — plus websites and iOS & Android apps when you need the full stack."
+      },
+      {
+        title: "Hauptsitz in den USA mit Hubs in Europa, Nahost und Westasien — wir liefern dort, wo Ihr Geschäft läuft.",
+        desc: "Hauptsitz in den USA mit Hubs in Europa, Nahost und Westasien — wir liefern dort, wo Ihr Geschäft läuft."
+      },
+      {
+        title: "Jedes Projekt startet mit einem Discovery Sprint. Klarer Scope, Festpreis, keine Überraschungen — bevor der große Build beginnt.",
+        desc: "Jedes Engagement startet mit einem Discovery Sprint. Klarer Scope, Festpreis, keine Überraschungen — bevor der große Build beginnt."
+      },
+      {
+        title: "Senior-geführte Architektur mit Review-Gates in jeder Phase. Lösungen, die halten — nicht zusammengeflickt von Juniors.",
+        desc: "Senior-geführte Architektur mit Review-Gates in jeder Phase. Lösungen, die halten — nicht zusammengeflickt von Juniors."
+      },
+      {
+        title: "Wir bauen nicht nur — wir schulen Ihr Team, damit Lösungen bleiben. Wissensübergabe ist Teil jedes Engagements.",
+        desc: "Wir bauen nicht nur — wir schulen Ihr Team, damit Lösungen bleiben. Wissensübergabe ist Teil jedes Engagements."
+      }
+    ]
+  },
+  work: {
+    eyebrow: "Ausgewählte Arbeiten",
+    title: "Ausgewählte digitale Produkte und Microsoft-Delivery",
+    intro: "Live-Produktwebsites und iOS-Apps, die wir ausgeliefert haben, plus anonymisierte Microsoft-Analytik und Automatisierung. Android-/Google-Play-Builds auf Anfrage zusätzlich zu iOS.",
+    liveProduct: "Live-Produkt",
+    built: "Umgesetzt",
+    ongoingSupport: "Laufender Microsoft-Support",
+    confidential: "Vertraulich",
+    referenceNda: "Referenz auf Anfrage unter NDA verfügbar.",
+    projects: [
+      {
+        client: "DOM Tech Academy",
+        category: "Bildung · STEM",
+        title: "Website + iOS-App + Microsoft-Support",
+        description: "End-to-End-Digitalprodukt für eine Robotik- und Coding-Akademie: Produktionswebsite für Programme und Anmeldung plus App-Store-App für Bewerbungen, Abrechnung und Familien-Workflows.",
+        stack: [
+          "Website",
+          "iOS-App",
+          "Anmeldung",
+          "Stripe-Abrechnung",
+          "Firebase"
+        ],
+        support: [
+          "Workflow- & Freigabe-Automatisierung",
+          "Power BI Executive Dashboards"
+        ],
+        links: [
+          {
+            label: "Live-Website"
+          },
+          {
+            label: "App Store"
+          }
+        ]
+      },
+      {
+        client: "DOM Chess Academy",
+        category: "Bildung · Schach",
+        title: "iOS-Trainings-App + laufender Analytik-Support",
+        description: "Familienfreundliche Schachtrainings-App für junge Spieler — Puzzles, Gedächtnisübungen, Session-Tracking und Akademie-Anmeldung — im App Store mit Microsoft-Analytik und Automatisierung im Hintergrund.",
+        stack: [
+          "iOS-App",
+          "Trainingsmodule",
+          "Lokaler Fortschritt",
+          "Anmeldung"
+        ],
+        support: [
+          "Workflow- & Freigabe-Automatisierung",
+          "Power BI Executive Dashboards"
+        ],
+        links: [
+          {
+            label: "App Store"
+          }
+        ]
+      },
+      {
+        client: "Voiceido",
+        category: "KI · OCR",
+        title: "Produktwebsite",
+        description: "Live-Produktwebsite für Voiceido — OCR-KI zum Erfassen, Lesen und Verstehen von Informationen. Von der Aufnahme bis zur Analyse, mit klaren Wegen zur Chrome-Erweiterung und Mac-Download und Privacy-first für Daten auf dem Gerät.",
+        stack: [
+          "Website",
+          "Produktpositionierung",
+          "Chrome-CTA",
+          "Mac-Download"
+        ],
+        support: [],
+        links: [
+          {
+            label: "Live-Website"
+          }
+        ]
+      },
+      {
+        client: "Regionaler Operations-Kunde",
+        category: "Microsoft · Analytik",
+        title: "Power BI Executive Suite + Freigabe-Automatisierung",
+        description: "Anonymisiertes Projekt für ein Multi-Entity-Operations-Team: governierte Power BI Executive Dashboards ersetzten Excel-Reporting, mit Power Automate-Freigaben und dokumentierter Übergabe für eine vertrauenswürdige Single Source of Truth.",
+        stack: [
+          "Power BI",
+          "Datenmodellierung",
+          "Zeilenebenensicherheit",
+          "Power Automate"
+        ],
+        support: [
+          "Managed-Support-Retainer",
+          "Zweiwöchentliche Health Reviews"
+        ],
+        links: [],
+        note: "Kundenname unter NDA nicht genannt. Ergebnisse: vertrauenswürdige monatliche KPIs und audit-fähige Freigabe-Trails."
+      }
+    ]
+  },
+  process: {
+    eyebrow: "Unsere Methodik",
+    title: "So arbeiten wir",
+    intro: "Jedes Engagement folgt einer bewährten Sechs-Phasen-Methodik — von der ersten Kontaktaufnahme bis zum Langzeit-Support. Start über einen regionalen Botschafter oder direkt per E-Mail; beide Wege führen in denselben Prozess. Klicken Sie eine Phase für Details.",
+    seeDetails: "Details anzeigen",
+    collapse: "Einklappen",
+    governanceTitle: "Governance- & Transparenz-Stack",
+    governance: [
+      {
+        name: "Dokumentation",
+        desc: "Während des Builds geschrieben — bleibt bei Ihnen"
+      },
+      {
+        name: "Projektboard",
+        desc: "Jede Aufgabe und Änderung nachverfolgt"
+      },
+      {
+        name: "Zweiwöchentliche Reviews",
+        desc: "Abstimmungsmeetings mit dem Kunden"
+      },
+      {
+        name: "Review-Gates",
+        desc: "QA-gesteuerte Deployments"
+      }
+    ],
+    ctaBody: "Jedes Deliverable, jede Entscheidung, jede Dokumentationszeile — gehört Ihnen, unabhängig von der Projektdauer.",
+    cta: "Mit einem Discovery-Call starten",
+    phases: [
+      {
+        num: "01",
+        tag: "START",
+        title: "Botschafter oder direkter Erstkontakt",
+        summary: "Starten Sie mit einem Nurnex-Botschafter in Ihrer Region — oder schreiben Sie uns direkt. Beide Wege führen zum gleichen Discovery-Prozess.",
+        details: [
+          "Lieber ein lokaler Partner? Ihr Botschafter gibt ein vertrauliches Briefing zu unseren Leistungen und sammelt Kontext für einen fokussierten ersten Technik-Call.",
+          "Lieber direkt? E-Mail an consulting@nurnex.com (oder „E-Mail schreiben“ auf dieser Site) — derselbe Discovery-Sprint-Pfad ohne Vermittler.",
+          "So oder so haben Sie einen festen Ansprechpartner während des Engagements — klare Kommunikation zwischen Ihrem Team und unserem."
+        ]
+      },
+      {
+        num: "02",
+        tag: "DIAGNOSE",
+        title: "Discovery & Deep Dive",
+        summary: "Strukturierter Erstcall zur Kartierung Ihrer Herausforderungen — gefolgt von einer zweiwöchigen Vor-Discovery mit temporärem Zugriff auf Ihre Umgebung.",
+        details: [
+          "Der Erstcall ist diagnostisch: Probleme, Pain Points und die Lücke zwischen Ist und Ziel.",
+          "Nurnex erhält temporären, begrenzten Zugriff auf relevante Systeme. Methodische Bewertung — ohne Rätselraten.",
+          "Innerhalb von zwei Wochen liefern wir einen Vorläufig-Bericht zu Technical Debt, Quick Wins und strategischen Chancen."
+        ]
+      },
+      {
+        num: "03",
+        tag: "ANGEBOT",
+        title: "Vollständiges Angebot & Architektur",
+        summary: "Fest umrissenes Angebot: Gesamtbild, Zeitplan, Teamzuschnitt, Tooling und Delivery-Methodik.",
+        details: [
+          "Formelles Angebotsmeeting: Lösungsarchitektur, Meilensteine, Deliverables und konkrete Teammitglieder.",
+          "Sie sehen das Gesamtbild: Zeitplan, zweiwöchentliche Check-ins, Eskalation und Erfolgsmessung je Phase.",
+          "So wird Qualität gesteuert: ein Projektboard für jede Aufgabe, jeden Kommentar und Change Request sowie Dokumentation zu jedem Finding — voll transparent."
+        ]
+      },
+      {
+        num: "04",
+        tag: "UMSETZUNG",
+        title: "Bauen, Prüfen, Liefern",
+        summary: "Betreuter Delivery-Zyklus mit Project Manager, QA Analyst und zweiwöchentlichen Kundenterminen — nichts geht ohne Review-Gates live.",
+        details: [
+          "Jedes Projekt wird von einem PM mit Zeitplanverantwortung und einem QA Analyst geleitet, der jede Änderung vor Ihrer Umgebung freigibt.",
+          "Zweiwöchentliche Meetings sichern Alignment. Ihr Botschafter bleibt direkte Brücke — kein E-Mail-Hinterherlaufen.",
+          "Alles wird beim Bauen dokumentiert. Jede Aufgabe, jeder Kommentar und jede Entscheidung liegt im Board — ein vollständiger Audit-Trail für Sie."
+        ]
+      },
+      {
+        num: "05",
+        tag: "ÜBERGABE",
+        title: "Vollständige Eigentumsübertragung",
+        summary: "Alles, was wir gebaut, dokumentiert und getrackt haben, wird Ihr — vollständiges Board und Dokumentation mit Übergabe.",
+        details: [
+          "Bei Abschluss erhalten Sie die vollständige Dokumentation: Architekturentscheidungen, Runbooks, Konfigurationsguides und Lessons Learned.",
+          "Ihr Projektboard mit jeder Aufgabe, Statusänderung, jedem Kommentar und jeder Lösung wird übergeben — vollständige Projekthistorie.",
+          "Wissensübergabe-Sessions, damit Ihr Team alles eigenständig betreiben, ändern und erweitern kann."
+        ]
+      },
+      {
+        num: "06",
+        tag: "KONTINUITÄT",
+        title: "Retainer & Langzeit-Support",
+        summary: "Managed Support oder On-Call-Wartung — Systeme bleiben gesund, Dokumentation aktuell, Ihr Team befähigt.",
+        details: [
+          "Monatliche Retainer-Optionen mit Support-Stunden für Erweiterungen, Monitoring und proaktive Health Checks.",
+          "On-Call-Wartung für Pay-per-Incident-Flexibilität — mit priorisierten SLA-Reaktionszeiten.",
+          "Kurz oder lang — voller Zugriff auf Dokumentation, Konfigurationen und Projektartefakte — für immer."
+        ]
+      }
+    ]
+  },
+  ambassador: {
+    eyebrow: "Partner werden",
+    title: "Nurnex-Botschafter werden",
+    body: "Gut vernetzt in Ihrem Land? Vertreten Sie Nurnex lokal, öffnen Sie Türen für Organisationen, die unsere Leistungen brauchen, und seien Sie die Brücke zu unserem Team.",
+    roles: [
+      {
+        title: "Nurnex vertreten",
+        desc: "Unser vertrauenswürdiges lokales Gesicht — bei Unternehmen, Schulen und im öffentlichen Sektor."
+      },
+      {
+        title: "Die richtigen Türen öffnen",
+        desc: "Organisationen vorstellen, die Dashboards, Automatisierung, Websites oder Apps brauchen, und das erste Meeting organisieren."
+      },
+      {
+        title: "Die Brücke sein",
+        desc: "An wichtigen Meetings teilnehmen, bei Bedarf übersetzen und die Kommunikation zwischen Kunden und Team am Laufen halten."
+      },
+      {
+        title: "Kundenwünsche an uns bringen",
+        desc: "Fragen, Bedenken und neue Anfragen weitergeben, damit jede Kundenbeziehung vorankommt."
+      }
+    ],
+    perks: [
+      "Bezahlung für Kundenarbeit plus Boni für neue Kunden",
+      "Keine Gebühren, keine Tagesstunden, keine Verkaufsziele",
+      "Unser Team übernimmt Technik, Angebote und Preise",
+      "Onboarding, Katalog und Nachrichtenvorlagen inklusive"
+    ],
+    regionsLabel: "Aktuell willkommen",
+    regions: [
+      "VAE & GCC",
+      "Aserbaidschan",
+      "Türkei",
+      "Polen & EU",
+      "Zentralasien"
+    ],
+    form: {
+      applyTitle: "Mitmachen bewerben",
+      applyIntro: "Erzählen Sie von sich. Wir melden uns mit den vollständigen Programmdetails.",
+      fullName: "Vollständiger Name",
+      email: "E-Mail",
+      phone: "Telefon / WhatsApp",
+      country: "Land",
+      city: "Stadt",
+      languages: "Sprachen",
+      languagesPlaceholder: "z. B. Deutsch, Englisch",
+      linkedin: "LinkedIn-Profil",
+      linkedinPlaceholder: "https://linkedin.com/in/…",
+      background: "Ihr Hintergrund und die Organisationen, die Sie kennen",
+      backgroundPlaceholder: "Ihre Erfahrung, Branchen und Arten von Unternehmen oder Institutionen in Ihrem Netzwerk.",
+      source: "Wie haben Sie von uns erfahren?",
+      consentBefore: "Ich stimme zu, dass Nurnex mich zum Botschafterprogramm kontaktieren darf, wie in der",
+      consentLink: "Datenschutzerklärung",
+      consentAfter: ".",
+      submit: "Bewerbung senden",
+      sending: "Wird gesendet…"
+    },
+    successTitle: "Bewerbung eingegangen",
+    successBody: "Danke. Wir prüfen jede Bewerbung persönlich und antworten per E-Mail innerhalb weniger Werktage.",
+    errorBefore: "Etwas ist schiefgelaufen. Bitte erneut versuchen oder schreiben Sie an",
+    errorAfter: "."
+  },
+  industries: {
+    eyebrow: "Branchenexpertise",
+    title: "Branchen, die wir bedienen",
+    items: [
+      "Finanzdienstleistungen",
+      "Gesundheitswesen",
+      "Bildung",
+      "Logistik",
+      "Öffentlicher Sektor"
+    ]
+  },
+  map: {
+    eyebrow: "Globale Präsenz",
+    title: "Wo wir tätig sind",
+    cities: [
+      {
+        name: "Boston",
+        region: "US-Hauptsitz",
+        coverage: "Amerika & globale Operations"
+      },
+      {
+        name: "Warsaw",
+        region: "Europa-Hub",
+        coverage: "EU & Nordeuropa"
+      },
+      {
+        name: "Istanbul",
+        region: "Türkei-Hub",
+        coverage: "Türkei, Balkan & östliches Mittelmeer"
+      },
+      {
+        name: "Baku",
+        region: "Westasien-Hub",
+        coverage: "Kaukasus & Zentralasien"
+      },
+      {
+        name: "Dubai",
+        region: "Nahost-Hub",
+        coverage: "GCC & MENA-Region"
+      }
+    ]
+  },
+  servicesUi: {
+    learnMore: "Mehr erfahren →",
+    includesLabel: "Was enthalten ist",
+    forWhomLabel: "Für wen",
+    timelineLabel: "Typischer Zeitrahmen",
+    closeLabel: "Schließen",
+  },
+  serviceCards: {
+    discovery: {
+      name: "Discovery- & Roadmap-Sprint",
+      shortDesc: "Schnelle Bewertung Ihrer Datenlandschaft mit priorisierter Transformations-Roadmap.",
+      fullDesc: "Fokussiertes 1-Wochen-Engagement: Bewertung Ihrer Microsoft-Umgebung, Stakeholder-Interviews und priorisierte Roadmap mit Architektur-Empfehlungen und Festpreisangebot für die Umsetzung.\n\nWir analysieren M365-Tenant, Datenquellen und App-Landschaft für die höchsten ROI-Chancen. Sie erhalten einen klaren, umsetzbaren Plan — keinen 100-seitigen Bericht.",
+      includes: [
+        "Stakeholder-Interviews",
+        "M365-/Daten-/Apps-Bewertung",
+        "Priorisierter Use-Case-Backlog nach ROI",
+        "Architektur- und Lizenz-Skizze",
+        "90-Tage-Umsetzungs-Roadmap"
+      ],
+      forWhom: "CTOs, IT-Direktoren, Leads Digitale Transformation",
+      timeline: "1–2 Wochen"
+    },
+    "powerbi-exec": {
+      name: "Power BI Executive Dashboards",
+      shortDesc: "Echtzeit-Analytik und KPI-Dashboards für Management-Entscheidungen.",
+      fullDesc: "Ersetzen Sie verstreute Excel-Berichte durch eine Single Source of Truth. Governierte Power BI-Dashboards, denen die Führung vertraut — mit Datenmodell, Security und automatischer Aktualisierung.\n\nVon der KPI-Discovery bis Production: Dashboards, die echte Fragen beantworten und sich automatisch aktualisieren.",
+      includes: [
+        "KPI-Discovery-Workshop",
+        "Semantisches Datenmodell",
+        "3–8+ Dashboard-Seiten",
+        "Zeilenebenensicherheit",
+        "Automatische Aktualisierung",
+        "Dokumentation und Übergabe-Schulung"
+      ],
+      forWhom: "CFOs, COOs, Abteilungsleiter, BI-Manager",
+      timeline: "3–12 Wochen je nach Umfang"
+    },
+    workflow: {
+      name: "Workflow- & Freigabe-Automatisierung",
+      shortDesc: "Power Automate-Flows, die manuelle Prozesse eliminieren und Freigaben beschleunigen.",
+      fullDesc: "Keine E-Mail-Freigabeketten mehr. Wir modellieren Prozesse und bauen automatisierte Workflows mit Audit-Trail, Benachrichtigungen und SLA-Tracking mit Power Automate und Dataverse.\n\nSpesen, Onboarding oder Beschaffung — zuverlässige, audit-fähige Automatisierung.",
+      includes: [
+        "Prozessmapping",
+        "Automatisierte Freigabe-Flows",
+        "SharePoint-/Dataverse-Integration",
+        "Benachrichtigungen und SLA-Tracking",
+        "Admin-Dokumentation"
+      ],
+      forWhom: "Operations, HR, Finanzen, IT",
+      timeline: "2–12 Wochen je nach Komplexität"
+    },
+    "powerbi-rescue": {
+      name: "Power BI / Excel Rescue",
+      shortDesc: "Defekte Berichte reparieren, langsame Modelle optimieren, Legacy-Excel migrieren.",
+      fullDesc: "Berichte sind langsam, defekt oder nicht vertrauenswürdig. Wir diagnostizieren, refaktorieren das Modell, optimieren DAX, beheben Refresh-Probleme und liefern eine performante, dokumentierte Lösung.\n\nWir haben Dashboards von 45 Minuten Refresh auf unter eine Minute gebracht.",
+      includes: [
+        "Performance-Diagnose",
+        "Modell- und DAX-Refactoring",
+        "Refresh-Optimierung",
+        "Nutzungsdokumentation"
+      ],
+      forWhom: "Teams mit defektem/langsamem Power BI oder massivem Excel",
+      timeline: "1–5 Wochen"
+    },
+    coe: {
+      name: "Power Platform CoE & Governance",
+      shortDesc: "Center-of-Excellence mit DLP, Umgebungsstrategie und Monitoring.",
+      fullDesc: "Shadow-IT-Chaos vermeiden. CoE-Framework für sicheres Skalieren von Power Platform — Umgebungen, Security-Policies und Citizen-Developer-Leitplanken.\n\nVon DLP bis ALM-Pipelines: Innovation ohne unkalkulierbares Risiko.",
+      includes: [
+        "Umgebungsstrategie",
+        "DLP-Richtlinien",
+        "ALM-/Pipeline-Setup",
+        "Monitoring-Dashboards",
+        "Citizen-Developer-Policy",
+        "Admin-Schulung"
+      ],
+      forWhom: "CIOs, IT-Governance, regulierte Branchen",
+      timeline: "4–14 Wochen"
+    },
+    "azure-pipelines": {
+      name: "Azure Data Pipelines",
+      shortDesc: "End-to-End-Data Engineering auf Azure: Ingestion, Transformation, Warehousing.",
+      fullDesc: "Datensilos in eine zuverlässige, governierte Plattform. Production-Pipelines mit ADF, Synapse oder Fabric — Monitoring, CI/CD, Dokumentation.\n\nLakehouse, Star Schema oder Hybrid — Pipelines, die unbeaufsichtigt laufen und früh warnen.",
+      includes: [
+        "Pipeline-Architektur-Design",
+        "ADF-/Synapse-/Fabric-Implementierung",
+        "Lakehouse-/Warehouse-Muster",
+        "Monitoring und Alerting",
+        "Basis-CI/CD"
+      ],
+      forWhom: "Data-Engineering-Teams, IT",
+      timeline: "6 Wochen – 6 Monate"
+    },
+    databricks: {
+      name: "Databricks Lakehouse Analytics",
+      shortDesc: "Vereintes Data Engineering, Analytik und ML auf Azure Databricks mit Delta Lake.",
+      fullDesc: "Data Engineering, Data Science und Business Analytics auf einer Plattform. Databricks Lakehouses auf Azure mit Medallion-Architektur, Unity Catalog und optimierten Spark-Jobs.\n\nBatch, Streaming oder ML im großen Maßstab — vorhersagbare Kosten.",
+      includes: [
+        "Lakehouse-Architektur (Bronze / Silver / Gold)",
+        "Delta-Lake-Implementierung",
+        "Spark-Job-Entwicklung und -Optimierung",
+        "Unity Catalog Governance und Zugriffskontrolle",
+        "ML-Workflow mit MLflow",
+        "Kostenmanagement und Cluster-Optimierung"
+      ],
+      forWhom: "Data Engineering, Analytics-Organisationen, große Datenmengen",
+      timeline: "6–20 Wochen"
+    },
+    snowflake: {
+      name: "Snowflake Data Cloud",
+      shortDesc: "Skalierbares Cloud-Warehouse mit minimaler Wartung und sofortiger Elastizität.",
+      fullDesc: "Modernes Warehouse mit unabhängig skalierbarem Compute und Storage, sicherem Datenaustausch und wenig Tuning. Snowflake mit Modellierung, Snowpipe und Kostenkontrollen.\n\nFür Enterprise-Analytik ohne klassische DBA-Komplexität oder governierten Datenaustausch.",
+      includes: [
+        "Snowflake-Architektur und Umgebungs-Setup",
+        "Dimensionale Datenmodellierung",
+        "Automatisierte Snowpipe-Ingestion",
+        "Datenfreigabe und Marketplace-Integration",
+        "Rollenbasierter Zugriff und Governance",
+        "Kostenoptimierung und Ressourcen-Monitoring"
+      ],
+      forWhom: "Analytics-Teams, Multi-Cloud, skalierbares Warehousing",
+      timeline: "4–16 Wochen"
+    },
+    ingestion: {
+      name: "Datenerfassung & Integration",
+      shortDesc: "Jede Datenquelle in eine governierte Plattform mit zuverlässigen ETL/ELT-Pipelines.",
+      fullDesc: "Daten in SaaS, Datenbanken, APIs, Dateien und Tabellen. Automatisierte Ingestion mit Qualitätschecks, Transformation und planmäßiger Ablage im Warehouse oder Lakehouse.\n\nFehlerbehandlung, Retry, Lineage und Alerting — bevor Berichte brechen.",
+      includes: [
+        "Quellen-Assessment und Mapping",
+        "ETL-/ELT-Pipeline-Entwicklung",
+        "Datenqualitätsprüfungen und Validierungsregeln",
+        "Orchestrierung und Scheduling",
+        "Fehlerbehandlung und Alerting",
+        "Data Lineage und Dokumentation"
+      ],
+      forWhom: "Data Teams mit SaaS, DBs, APIs, Dateien und Legacy",
+      timeline: "4–12 Wochen"
+    },
+    copilot: {
+      name: "Copilot- & KI-Readiness",
+      shortDesc: "Ihre Organisation auf Microsoft 365 Copilot vorbereiten — Datenhygiene und Adoption.",
+      fullDesc: "Vor Copilot oder AI Builder: Security, Data Residency und organisatorische Readiness — dann eine sichere Pilot-Roadmap.\n\nSensitivity Labels, Residency für VAE/Saudi/EU und Pilot-Use-Cases mit schnellem, sicherem ROI.",
+      includes: [
+        "Security- und Data-Residency-Checkliste",
+        "Review von Sensitivity Labels",
+        "Identifikation von Pilot-Use-Cases",
+        "Copilot-/AI-Builder-Roadmap",
+        "Umsetzungsempfehlungen"
+      ],
+      forWhom: "Innovation, Transformation, regulierte Firmen in VAE/Saudi/EU",
+      timeline: "2–8 Wochen"
+    },
+    "power-apps": {
+      name: "Individuelle Power Apps",
+      shortDesc: "Maßgeschneiderte Canvas- und model-driven Apps für Ihre Prozesse.",
+      fullDesc: "Tabellengetriebene Abläufe durch passgenaue Apps ersetzen — Canvas oder model-driven mit Datenarchitektur, RBAC und Mobile.\n\nVon Formularen bis LOB-Apps — mit Dataverse für Enterprise-Zuverlässigkeit.",
+      includes: [
+        "App-Design und Prototyping",
+        "Canvas- oder model-driven-Entwicklung",
+        "Dataverse-Integration",
+        "Rollenbasierte Security",
+        "Mobile-Optimierung",
+        "Admin-Dokumentation"
+      ],
+      forWhom: "LOB-Manager, Operations-Teams",
+      timeline: "4–12 Wochen"
+    },
+    training: {
+      name: "Unternehmensschulung",
+      shortDesc: "Praxis-Workshops für Power BI, Power Apps und Power Automate.",
+      fullDesc: "Damit Ihre Microsoft-Investition wirkt: Hands-on-Workshops für Analysten, Citizen Developer und Führung — mit Ihren Daten und Szenarien.\n\nKeine generischen Folien — Labs mit Ihrem Kontext, montags einsatzbereit.",
+      includes: [
+        "Individueller Lehrplan",
+        "Labs mit Ihren Daten",
+        "Trainergeführte Sessions (virtuell oder vor Ort)",
+        "Referenzmaterial nach der Schulung"
+      ],
+      forWhom: "HR L&D, IT-Enablement",
+      timeline: "1–5 Tage pro Kohorte"
+    },
+    retainer: {
+      name: "Managed-Support-Retainer",
+      shortDesc: "Laufender Experten-Support mit garantierten Reaktionszeiten und proaktivem Monitoring.",
+      fullDesc: "Nach Go-live: monatlicher Support für Erweiterungen, Fixes, Performance und Backlog-Grooming.\n\nSenior-Microsoft-Berater auf Abruf — ohne Vollzeit-Overhead.",
+      includes: [
+        "Monatliche Support-Stunden",
+        "Berichts-Erweiterungen",
+        "Fehlerbehebungen",
+        "Refresh-Monitoring",
+        "Monatlicher Health Check",
+        "Backlog-Grooming"
+      ],
+      forWhom: "Kunden nach Projektabschluss",
+      timeline: "Laufend monatlich"
+    },
+    ml: {
+      name: "Machine Learning & Predictive Analytics",
+      shortDesc: "Modelle aus Ihrer Historie für Nachfrage, Risiko und Anomalien, die Menschen übersehen.",
+      fullDesc: "Ihre Daten enthalten Muster für das Nächste. Wir bauen Prognosemodelle — Umsatz, Anmeldung, Churn, Kreditrisiko, Anomalien — und zeigen Ergebnisse in Power BI und Apps.\n\nVerständliche Erklärungen, Accuracy-Tracking und Retraining-Plan.",
+      includes: [
+        "Use-Case- und Daten-Feasibility-Check",
+        "Modelltraining auf Azure ML oder Microsoft Fabric",
+        "Forecasting, Klassifikation, Anomalieerkennung",
+        "Erklärbare Ergebnisse in Power BI oder Apps",
+        "Accuracy-Monitoring und Retraining-Plan",
+        "Modelldokumentation und Übergabe"
+      ],
+      forWhom: "Finanzen, Operations, Vertrieb, Risk — mind. ein Jahr Historie",
+      timeline: "6–14 Wochen"
+    },
+    "applied-ai": {
+      name: "Angewandte KI & intelligente Automatisierung",
+      shortDesc: "Generative KI, Document Intelligence und KI-Agenten in bestehenden Arbeitsabläufen.",
+      fullDesc: "Praktische KI für Rechnungen, Verträge, Formulare; Q&A aus Ihren Richtlinien; Sortierung von Anfragen; Entwürfe zur Freigabe. Azure OpenAI, Azure AI, AI Builder, Copilot Studio in Ihrem Tenant.\n\nHuman-in-the-loop, Nutzungsregeln, Kosten- und Qualitätskontrollen.",
+      includes: [
+        "Dokumentenextraktion für Rechnungen, Formulare, Verträge",
+        "Wissensassistenten auf Ihrem Content",
+        "KI-Agenten mit Copilot Studio",
+        "Menschliche Review-Schritte und Freigaberegeln",
+        "KI-Nutzungsrichtlinie, Kosten- und Qualitäts-Monitoring",
+        "Integration mit Power Automate, Teams und SharePoint"
+      ],
+      forWhom: "Operations, Finanzen, HR, Legal, Service — hohe Dokument-/Anfragevolumina",
+      timeline: "4–12 Wochen"
+    },
+    legacy: {
+      name: "Legacy-Systemmodernisierung",
+      shortDesc: "Veraltete Datenbanken, Tabellen und On-Prem-Tools auf eine sichere Microsoft-Plattform.",
+      fullDesc: "Access, Excel/VBA, On-Prem-SharePoint und fragile Eigenentwicklungen. Wir kartieren, behalten funktionierende Logik und rebuilden auf Power Platform, Azure, Dataverse oder Fabric — mit sauberen Daten und Security.\n\nPhasenweise mit Parallelbetrieb; Abschaltung erst nach Bewährung; Training vor dem Wechsel.",
+      includes: [
+        "Inventar und Bewertung bestehender Systeme",
+        "Zielarchitektur und phasenweiser Migrationsplan",
+        "Datenbereinigung, Migration und Abgleich",
+        "Rebuild auf Power Platform, Azure oder Fabric",
+        "Parallelbetrieb und Go-live-Support",
+        "Abschaltplan für Altsysteme und User-Training"
+      ],
+      forWhom: "Organisationen mit Access, Legacy-Excel/VBA, On-Prem oder EOL-Apps",
+      timeline: "8–24 Wochen je nach Umfang"
+    },
+    website: {
+      name: "Website- & Webanwendungsentwicklung",
+      shortDesc: "Moderne, conversion-starke Websites und Web-Apps — Design bis Launch.",
+      fullDesc: "Professionelle Websites und Web-Apps — premium, schnell, conversion-stark. Marketing, Anmeldung, Dashboards, Portale — production-ready.\n\nResponsive Design, sichere Backends, Zahlungen bei Bedarf, Dokumentation für den Betrieb nach Launch.",
+      includes: [
+        "UX-/UI-Design und markenkonforme Layouts",
+        "Responsive Website- oder Web-App-Entwicklung",
+        "Sicheres Backend, Formulare und Integrationen",
+        "CMS oder Admin-Workflows bei Bedarf",
+        "Performance, SEO-Grundlagen und Launch-Support",
+        "Übergabe-Dokumentation und Schulung"
+      ],
+      forWhom: "Unternehmen, Akademien und Organisationen mit digitalem Auftritt oder Webprodukt",
+      timeline: "4–16 Wochen je nach Umfang"
+    },
+    mobile: {
+      name: "iOS- & Android-App-Entwicklung",
+      shortDesc: "iPhone-, iPad- und Android-Apps — heute im App Store; Android/Google Play auf Anfrage.",
+      fullDesc: "Mobile Apps, die Kunden nutzen — Anmeldung, Training, Portale, Operations. Live-iOS-Produkte; Android im gleichen Engagement möglich.\n\nAnbindung an Website, Firebase, Stripe, Messaging, Analytics — Mobile als Teil Ihres Systems.",
+      includes: [
+        "iOS-Entwicklung (iPhone/iPad) inkl. App-Store-Einreichung",
+        "Android-Entwicklung & Google Play auf Anfrage",
+        "Backend-Anbindung, Auth und sichere Datenflüsse",
+        "Zahlungen, Anmeldung oder Training nach Bedarf",
+        "Push, App Clips und Plattformfeatures wo sinnvoll",
+        "QA, Launch-Support und Wartungsoptionen"
+      ],
+      forWhom: "Bildungsanbieter, Dienstleister und Organisationen mit Mobile neben Web",
+      timeline: "6–20 Wochen je nach Plattformen und Features"
+    }
+  }
+};
+
+const es: HomeDict = {
+  common: {
+    motto: "Encuentre su verdadero norte.",
+    learnMore: "Más información →",
+    built: "Construido",
+    liveProduct: "Producto en vivo",
+    confidential: "Confidencial",
+    ongoingSupport: "Soporte Microsoft continuo",
+    seeDetails: "Ver detalles",
+    partnerPortal: "Portal de socios"
+  },
+  about: {
+    eyebrow: "Nuestra ventaja",
+    title: "Por qué Nurnex",
+    stats: [
+      {
+        value: "5",
+        label: "Centros regionales"
+      },
+      {
+        value: "15",
+        label: "Líneas de servicio"
+      },
+      {
+        value: "5",
+        label: "Industrias atendidas"
+      },
+      {
+        value: "1",
+        label: "Sede en EE. UU."
+      }
+    ],
+    values: [
+      {
+        title: "Calidad de entrega de nivel enterprise en EE. UU.: modelos de datos gobernados, seguridad adecuada y bases escalables, sin el sobrecosto de las Big Four.",
+        desc: "Calidad de entrega de nivel enterprise en EE. UU.: modelos de datos gobernados, seguridad adecuada y bases escalables, sin el sobrecosto de las Big Four."
+      },
+      {
+        title: "Power BI, Power Platform, Azure, IA y aprendizaje automático, y modernización de legado — más sitios web y apps para iOS y Android cuando necesita el stack completo.",
+        desc: "Power BI, Power Platform, Azure, AI and machine learning, and legacy modernization — plus websites and iOS & Android apps when you need the full stack."
+      },
+      {
+        title: "Con sede en EE. UU. y centros en Europa, Oriente Medio y Asia occidental — entregamos donde opera su negocio.",
+        desc: "Con sede en EE. UU. y centros en Europa, Oriente Medio y Asia occidental — entregamos donde opera su negocio."
+      },
+      {
+        title: "Cada compromiso comienza con un Discovery Sprint. Alcance claro, precio fijo y sin sorpresas — antes de cualquier construcción mayor.",
+        desc: "Cada compromiso comienza con un Discovery Sprint. Alcance claro, precio fijo y sin sorpresas — antes de cualquier construcción mayor."
+      },
+      {
+        title: "Arquitectura liderada por seniors con puertas de revisión en cada etapa. Soluciones hechas para durar.",
+        desc: "Arquitectura liderada por seniors con puertas de revisión en cada etapa. Soluciones hechas para durar."
+      },
+      {
+        title: "No solo construimos — formamos a su equipo para que las soluciones perduren. La transferencia de conocimiento es parte de cada proyecto.",
+        desc: "No solo construimos — formamos a su equipo para que las soluciones perduren. La transferencia de conocimiento es parte de cada proyecto."
+      }
+    ]
+  },
+  work: {
+    eyebrow: "Trabajo seleccionado",
+    title: "Productos digitales seleccionados y entrega Microsoft",
+    intro: "Sitios de productos en vivo y apps iOS que lanzamos, más entrega anonimizada de analítica y automatización Microsoft. Builds para Android y Google Play disponibles bajo solicitud junto con iOS.",
+    liveProduct: "Producto en vivo",
+    built: "Construido",
+    ongoingSupport: "Soporte Microsoft continuo",
+    confidential: "Confidencial",
+    referenceNda: "Referencia disponible bajo NDA a solicitud.",
+    projects: [
+      {
+        client: "DOM Tech Academy",
+        category: "Educación · STEM",
+        title: "Sitio web + app iOS + soporte Microsoft",
+        description: "Producto digital integral para una academia de robótica y programación: sitio en producción para programas e inscripción y app en App Store para solicitudes, facturación y flujos familiares.",
+        stack: [
+          "Sitio web",
+          "App iOS",
+          "Inscripción",
+          "Facturación Stripe",
+          "Firebase"
+        ],
+        support: [
+          "Automatización de flujos y aprobaciones",
+          "Paneles ejecutivos Power BI"
+        ],
+        links: [
+          {
+            label: "Sitio en vivo"
+          },
+          {
+            label: "App Store"
+          }
+        ]
+      },
+      {
+        client: "DOM Chess Academy",
+        category: "Educación · Ajedrez",
+        title: "App iOS de entrenamiento + soporte analítico continuo",
+        description: "App de ajedrez segura para familias y jugadores jóvenes — puzzles, memoria, seguimiento de sesiones e inscripción en la academia — en App Store con analítica y automatización Microsoft.",
+        stack: [
+          "App iOS",
+          "Módulos de entrenamiento",
+          "Progreso local",
+          "Inscripción"
+        ],
+        support: [
+          "Automatización de flujos y aprobaciones",
+          "Paneles ejecutivos Power BI"
+        ],
+        links: [
+          {
+            label: "App Store"
+          }
+        ]
+      },
+      {
+        client: "Voiceido",
+        category: "IA · OCR",
+        title: "Sitio del producto",
+        description: "Sitio en vivo de Voiceido — OCR con IA para capturar, leer y entender información del entorno. De la captura al análisis, con rutas claras a la extensión Chrome y descarga para Mac y privacidad primero para lo que queda en el dispositivo.",
+        stack: [
+          "Sitio web",
+          "Posicionamiento del producto",
+          "CTA Chrome",
+          "Descarga Mac"
+        ],
+        support: [],
+        links: [
+          {
+            label: "Sitio en vivo"
+          }
+        ]
+      },
+      {
+        client: "Cliente regional de operaciones",
+        category: "Microsoft · Analítica",
+        title: "Suite ejecutiva Power BI + automatización de aprobaciones",
+        description: "Proyecto anonimizado para operaciones multi-entidad: paneles Power BI gobernados sustituyeron hojas de cálculo, con flujos Power Automate y entrega documentada para una única fuente de verdad.",
+        stack: [
+          "Power BI",
+          "Modelado de datos",
+          "Seguridad a nivel de fila",
+          "Power Automate"
+        ],
+        support: [
+          "Retainer de soporte gestionado",
+          "Revisiones de salud quincenales"
+        ],
+        links: [],
+        note: "Nombre del cliente bajo NDA. Resultados: KPI mensuales confiables y rastros de aprobación listos para auditoría."
+      }
+    ]
+  },
+  process: {
+    eyebrow: "Nuestra metodología",
+    title: "Cómo trabajamos",
+    intro: "Cada compromiso sigue una metodología probada de seis fases — del primer contacto al soporte a largo plazo. Puede empezar con un embajador regional o por correo; ambas rutas entran en el mismo proceso. Haga clic en una fase para detalles.",
+    seeDetails: "Ver detalles",
+    collapse: "Contraer",
+    governanceTitle: "Stack de gobernanza y transparencia",
+    governance: [
+      {
+        name: "Documentación",
+        desc: "Escrito mientras construimos, suyo para siempre"
+      },
+      {
+        name: "Tablero de proyecto",
+        desc: "Cada tarea y cambio registrado"
+      },
+      {
+        name: "Revisiones quincenales",
+        desc: "Reuniones de alineación con el cliente"
+      },
+      {
+        name: "Puertas de revisión",
+        desc: "Despliegues controlados por QA"
+      }
+    ],
+    ctaBody: "Cada entregable, decisión y línea de documentación — suyo, sin importar la duración.",
+    cta: "Empiece con una llamada de descubrimiento",
+    phases: [
+      {
+        num: "01",
+        tag: "INICIO",
+        title: "Embajador o contacto directo",
+        summary: "Empiece con un embajador de Nurnex en su región — o escríbanos directamente. Ambos caminos llevan al mismo descubrimiento.",
+        details: [
+          "¿Prefiere un socio local? Su embajador da un briefing confidencial y reúne contexto para una primera llamada técnica enfocada.",
+          "¿Prefiere ir directo? Correo a consulting@nurnex.com (o use Envíenos un correo en este sitio) — el mismo camino de Discovery Sprint sin intermediario.",
+          "En ambos casos tendrá un enlace dedicado durante el proyecto para una comunicación clara entre equipos."
+        ]
+      },
+      {
+        num: "02",
+        tag: "DIAGNÓSTICO",
+        title: "Descubrimiento y análisis profundo",
+        summary: "Primera llamada estructurada para mapear retos — seguida de dos semanas de descubrimiento preliminar con acceso temporal a su entorno.",
+        details: [
+          "La primera llamada es diagnóstica: problemas, puntos de dolor y la brecha hacia el resultado deseado.",
+          "Nurnex solicita acceso temporal y acotado a sistemas relevantes. Evaluación metódica — sin conjeturas.",
+          "En dos semanas entregamos un informe preliminar sobre deuda técnica, victorias rápidas y oportunidades estratégicas."
+        ]
+      },
+      {
+        num: "03",
+        tag: "PROPUESTA",
+        title: "Oferta completa y arquitectura",
+        summary: "Propuesta de alcance fijo: panorama completo, cronograma, equipo, herramientas y metodología de entrega.",
+        details: [
+          "Reunión formal: arquitectura de solución, hitos, entregables y miembros exactos del equipo.",
+          "Verá el panorama completo: cronograma, check-ins quincenales, escalación y medición del éxito por etapa.",
+          "Cómo se gobierna la calidad: un tablero para cada tarea, comentario y cambio, y documentación de cada hallazgo — total transparencia."
+        ]
+      },
+      {
+        num: "04",
+        tag: "EJECUCIÓN",
+        title: "Construir, revisar, entregar",
+        summary: "Ciclo supervisado con PM, analista QA y reuniones quincenales — nada sale sin puertas de revisión.",
+        details: [
+          "Cada proyecto tiene un PM responsable del cronograma y un QA que controla cada cambio antes de su entorno.",
+          "Reuniones quincenales aseguran alineación. Su embajador sigue siendo el puente directo.",
+          "Todo se documenta al construir. Cada tarea, comentario y decisión en el tablero — un rastro de auditoría completo suyo."
+        ]
+      },
+      {
+        num: "05",
+        tag: "ENTREGA",
+        title: "Transferencia total de propiedad",
+        summary: "Todo lo construido, documentado y rastreado es suyo — tablero y documentación entregados.",
+        details: [
+          "Al completar, documentación completa: decisiones de arquitectura, runbooks, guías de configuración y lecciones aprendidas.",
+          "Su tablero con cada tarea, cambio de estado, comentario y resolución — historial completo del proyecto.",
+          "Sesiones de transferencia de conocimiento para que su equipo opere, modifique y extienda todo de forma autónoma."
+        ]
+      },
+      {
+        num: "06",
+        tag: "CONTINUIDAD",
+        title: "Retainer y soporte a largo plazo",
+        summary: "Soporte gestionado continuo o mantenimiento on-call — sistemas sanos, documentación actualizada, equipo capacitado.",
+        details: [
+          "Opciones de retainer mensual con horas dedicadas para mejoras, monitoreo y controles proactivos.",
+          "Mantenimiento on-call con flexibilidad por incidente y tiempos de respuesta SLA prioritarios.",
+          "Corto o largo plazo — acceso completo a documentación, configuraciones y artefactos — para siempre."
+        ]
+      }
+    ]
+  },
+  ambassador: {
+    eyebrow: "Asóciese con nosotros",
+    title: "Conviértase en embajador de Nurnex",
+    body: "¿Bien conectado en su país? Represente a Nurnex, abra puertas a organizaciones que necesitan nuestros servicios y sea el puente con nuestro equipo.",
+    roles: [
+      {
+        title: "Representar a Nurnex",
+        desc: "Nuestra cara local de confianza — con empresas, escuelas y el sector público."
+      },
+      {
+        title: "Abrir las puertas correctas",
+        desc: "Presente organizaciones que necesitan paneles, automatización, sitios o apps y organice la primera reunión."
+      },
+      {
+        title: "Ser el puente",
+        desc: "Participe en reuniones clave, traduzca si hace falta y mantenga la comunicación fluida."
+      },
+      {
+        title: "Transmitir deseos del cliente",
+        desc: "Transmita preguntas, inquietudes y nuevas solicitudes para que cada relación avance."
+      }
+    ],
+    perks: [
+      "Pago por su trabajo con clientes y bonos por nuevos clientes",
+      "Sin cuotas, sin horas diarias, sin metas de ventas",
+      "Nuestro equipo hace el trabajo técnico, propuestas y precios",
+      "Onboarding, catálogo y plantillas de mensajes incluidos"
+    ],
+    regionsLabel: "Actualmente aceptamos",
+    regions: [
+      "EAU y CCG",
+      "Azerbaiyán",
+      "Turquía",
+      "Polonia y UE",
+      "Asia Central"
+    ],
+    form: {
+      applyTitle: "Solicitar unirse",
+      applyIntro: "Cuéntenos sobre usted. Seguiremos con los detalles del programa.",
+      fullName: "Nombre completo",
+      email: "Correo",
+      phone: "Teléfono / WhatsApp",
+      country: "País",
+      city: "Ciudad",
+      languages: "Idiomas",
+      languagesPlaceholder: "p. ej. español, inglés",
+      linkedin: "Perfil de LinkedIn",
+      linkedinPlaceholder: "https://linkedin.com/in/…",
+      background: "Su experiencia y las organizaciones que conoce",
+      backgroundPlaceholder: "Su experiencia, industrias y tipos de empresas o instituciones en su red.",
+      source: "¿Cómo nos conoció?",
+      consentBefore: "Acepto que Nurnex me contacte sobre el programa de embajadores, según la",
+      consentLink: "Política de privacidad",
+      consentAfter: ".",
+      submit: "Enviar solicitud",
+      sending: "Enviando…"
+    },
+    successTitle: "Solicitud recibida",
+    successBody: "Gracias. Revisamos cada solicitud personalmente y respondemos por correo en pocos días hábiles.",
+    errorBefore: "Algo salió mal. Intente de nuevo o escríbanos a",
+    errorAfter: "."
+  },
+  industries: {
+    eyebrow: "Experiencia sectorial",
+    title: "Industrias que servimos",
+    items: [
+      "Servicios financieros",
+      "Salud",
+      "Educación",
+      "Logística",
+      "Gobierno"
+    ]
+  },
+  map: {
+    eyebrow: "Presencia global",
+    title: "Dónde operamos",
+    cities: [
+      {
+        name: "Boston",
+        region: "Sede en EE. UU.",
+        coverage: "Américas y operaciones globales"
+      },
+      {
+        name: "Warsaw",
+        region: "Centro Europa",
+        coverage: "UE y norte de Europa"
+      },
+      {
+        name: "Istanbul",
+        region: "Centro Turquía",
+        coverage: "Turquía, Balcanes y Mediterráneo oriental"
+      },
+      {
+        name: "Baku",
+        region: "Centro Asia occidental",
+        coverage: "Cáucaso y Asia Central"
+      },
+      {
+        name: "Dubai",
+        region: "Centro Oriente Medio",
+        coverage: "CCG y región MENA"
+      }
+    ]
+  },
+  servicesUi: {
+    learnMore: "Más información →",
+    includesLabel: "Qué incluye",
+    forWhomLabel: "Para quién es",
+    timelineLabel: "Plazo típico",
+    closeLabel: "Cerrar",
+  },
+  serviceCards: {
+    discovery: {
+      name: "Sprint de descubrimiento y hoja de ruta",
+      shortDesc: "Evaluación rápida de su panorama de datos con hoja de ruta de transformación priorizada.",
+      fullDesc: "Compromiso de 1 semana: evaluamos su entorno Microsoft, entrevistamos stakeholders y entregamos hoja de ruta priorizada, recomendaciones de arquitectura y precio fijo para implementación.\n\nAnalizamos el tenant M365, fuentes de datos y aplicaciones para el mayor ROI. Un plan claro y accionable — no un informe de 100 páginas.",
+      includes: [
+        "Entrevistas con stakeholders",
+        "Evaluación M365 / datos / apps",
+        "Backlog de casos de uso priorizado por ROI",
+        "Boceto de arquitectura y licencias",
+        "Hoja de ruta de implementación a 90 días"
+      ],
+      forWhom: "CTOs, directores de TI, líderes de transformación digital",
+      timeline: "1–2 semanas"
+    },
+    "powerbi-exec": {
+      name: "Paneles ejecutivos Power BI",
+      shortDesc: "Analítica en tiempo real y paneles KPI para decisiones ejecutivas.",
+      fullDesc: "Sustituya informes Excel dispersos por una única fuente de verdad. Paneles Power BI gobernados en los que confía la dirección — modelado, seguridad y actualización automática.\n\nDel descubrimiento de KPI a producción: paneles que responden preguntas reales y se actualizan solos.",
+      includes: [
+        "Taller de descubrimiento de KPI",
+        "Modelo de datos semántico",
+        "3–8+ páginas de panel",
+        "Seguridad a nivel de fila",
+        "Actualización automática",
+        "Documentación y formación de entrega"
+      ],
+      forWhom: "CFO, COO, jefes de departamento, gerentes de BI",
+      timeline: "3–12 semanas según alcance"
+    },
+    workflow: {
+      name: "Automatización de flujos y aprobaciones",
+      shortDesc: "Flujos Power Automate que eliminan procesos manuales y aceleran aprobaciones.",
+      fullDesc: "Sin cadenas de correo ni seguimiento manual. Mapeamos procesos y automatizamos con auditoría, notificaciones y SLA con Power Automate y Dataverse.\n\nGastos, incorporación o compras — automatización fiable que compliance aprobará.",
+      includes: [
+        "Mapeo de procesos",
+        "Flujos de aprobación automatizados",
+        "Integración SharePoint / Dataverse",
+        "Notificaciones y seguimiento SLA",
+        "Documentación de administración"
+      ],
+      forWhom: "Operaciones, RR. HH., finanzas, TI",
+      timeline: "2–12 semanas según complejidad"
+    },
+    "powerbi-rescue": {
+      name: "Rescate Power BI / Excel",
+      shortDesc: "Repare informes rotos, optimice modelos lentos y migre Excel heredado.",
+      fullDesc: "Informes lentos, rotos o sin confianza. Diagnosticamos, refactorizamos el modelo, optimizamos DAX, corregimos actualización y entregamos solución rápida y documentada.\n\nDe 45 minutos de actualización a menos de un minuto.",
+      includes: [
+        "Diagnóstico de rendimiento",
+        "Refactorización de modelo y DAX",
+        "Optimización de actualización",
+        "Documentación de uso"
+      ],
+      forWhom: "Equipos con Power BI roto/lento o Excel masivo",
+      timeline: "1–5 semanas"
+    },
+    coe: {
+      name: "CoE y gobernanza Power Platform",
+      shortDesc: "Centro de excelencia con DLP, estrategia de entornos y monitoreo.",
+      fullDesc: "Evite el caos del shadow IT. Marco CoE para escalar Power Platform con entornos, políticas de seguridad y límites para citizen developers.\n\nDe DLP a pipelines ALM — innovación sin riesgo innecesario.",
+      includes: [
+        "Estrategia de entornos",
+        "Políticas DLP",
+        "Configuración ALM / pipelines",
+        "Paneles de monitoreo",
+        "Política de citizen developer",
+        "Formación de administradores"
+      ],
+      forWhom: "CIO, gobernanza de TI, industrias reguladas",
+      timeline: "4–14 semanas"
+    },
+    "azure-pipelines": {
+      name: "Pipelines de datos Azure",
+      shortDesc: "Ingeniería de datos integral en Azure: ingesta, transformación y almacenamiento.",
+      fullDesc: "Fuentes en silos a una plataforma gobernada. Pipelines de producción con ADF, Synapse o Fabric — monitoreo, CI/CD, documentación.\n\nLakehouse, estrella o híbrido — pipelines autónomos con alertas tempranas.",
+      includes: [
+        "Diseño de arquitectura de pipelines",
+        "Implementación ADF / Synapse / Fabric",
+        "Patrón lakehouse / warehouse",
+        "Monitoreo y alertas",
+        "CI/CD básico"
+      ],
+      forWhom: "Equipos de ingeniería de datos, TI",
+      timeline: "6 semanas – 6 meses"
+    },
+    databricks: {
+      name: "Analítica Databricks Lakehouse",
+      shortDesc: "Ingeniería, analítica y ML unificados en Azure Databricks con Delta Lake.",
+      fullDesc: "Ingeniería, ciencia de datos y analítica en una plataforma. Lakehouses en Azure con medallion, Unity Catalog y Spark optimizado.\n\nBatch, streaming o ML a escala — costos predecibles.",
+      includes: [
+        "Arquitectura lakehouse (Bronze / Silver / Gold)",
+        "Implementación Delta Lake",
+        "Desarrollo y optimización de trabajos Spark",
+        "Gobernanza Unity Catalog y control de acceso",
+        "Flujo ML con MLflow",
+        "Gestión de costos y optimización de clústeres"
+      ],
+      forWhom: "Ingeniería de datos, analítica, grandes volúmenes",
+      timeline: "6–20 semanas"
+    },
+    snowflake: {
+      name: "Snowflake Data Cloud",
+      shortDesc: "Almacén en la nube escalable con mínimo mantenimiento y elasticidad instantánea.",
+      fullDesc: "Almacén moderno con compute y almacenamiento independientes, compartición segura y poco ajuste. Snowflake con modelado, Snowpipe y controles de costo.\n\nAnalítica enterprise sin complejidad DBA clásica o datos gobernados compartidos.",
+      includes: [
+        "Arquitectura y configuración Snowflake",
+        "Modelado dimensional",
+        "Ingesta automatizada Snowpipe",
+        "Compartición de datos e integración marketplace",
+        "Acceso por roles y gobernanza",
+        "Optimización de costos y monitoreo de recursos"
+      ],
+      forWhom: "Equipos de analítica, multinube, almacenamiento escalable",
+      timeline: "4–16 semanas"
+    },
+    ingestion: {
+      name: "Ingesta e integración de datos",
+      shortDesc: "Conecte cada fuente a una plataforma gobernada con pipelines ETL/ELT fiables.",
+      fullDesc: "Datos en SaaS, bases, APIs, archivos y hojas. Ingesta automatizada con calidad, transformación y carga programada.\n\nErrores, reintentos, linaje y alertas antes de romper informes.",
+      includes: [
+        "Evaluación y mapeo de conectividad de fuentes",
+        "Desarrollo de pipelines ETL / ELT",
+        "Controles de calidad y reglas de validación",
+        "Orquestación y programación",
+        "Manejo de errores y alertas",
+        "Linaje de datos y documentación"
+      ],
+      forWhom: "Equipos de datos que conectan SaaS, BD, APIs, archivos y legado",
+      timeline: "4–12 semanas"
+    },
+    copilot: {
+      name: "Preparación Copilot e IA",
+      shortDesc: "Prepare su organización para Microsoft 365 Copilot con higiene de datos y adopción.",
+      fullDesc: "Antes de Copilot o AI Builder: seguridad, residencia de datos y preparación — luego hoja de ruta piloto segura.\n\nEtiquetas de sensibilidad, residencia EAU/Saudi/UE y casos piloto con ROI rápido y seguro.",
+      includes: [
+        "Lista de seguridad y residencia de datos",
+        "Revisión de etiquetas de sensibilidad",
+        "Identificación de casos piloto",
+        "Hoja de ruta Copilot / AI Builder",
+        "Recomendaciones de implementación"
+      ],
+      forWhom: "Innovación, transformación, empresas reguladas EAU/Saudi/UE",
+      timeline: "2–8 semanas"
+    },
+    "power-apps": {
+      name: "Power Apps personalizadas",
+      shortDesc: "Apps canvas y model-driven a medida de sus procesos.",
+      fullDesc: "Operaciones en hojas por apps de negocio — canvas o model-driven con arquitectura de datos, RBAC y móvil.\n\nDe formularios a apps LOB completas — con Dataverse para confiabilidad enterprise.",
+      includes: [
+        "Diseño y prototipo de app",
+        "Desarrollo canvas o model-driven",
+        "Integración Dataverse",
+        "Seguridad basada en roles",
+        "Optimización móvil",
+        "Documentación de administración"
+      ],
+      forWhom: "Gerentes de línea de negocio, operaciones",
+      timeline: "4–12 semanas"
+    },
+    training: {
+      name: "Formación corporativa",
+      shortDesc: "Talleres prácticos de Power BI, Power Apps y Power Automate.",
+      fullDesc: "Que su inversión Microsoft perdure: talleres hands-on para analistas, citizen developers y ejecutivos — con sus datos.\n\nSin diapositivas genéricas — listos el lunes.",
+      includes: [
+        "Plan de estudios personalizado",
+        "Laboratorios con sus datos",
+        "Sesiones con instructor (virtual o presencial)",
+        "Materiales de referencia post formación"
+      ],
+      forWhom: "RR. HH. L&D, habilitación TI",
+      timeline: "1–5 días por cohorte"
+    },
+    retainer: {
+      name: "Retainer de soporte gestionado",
+      shortDesc: "Soporte experto continuo con tiempos de respuesta garantizados y monitoreo proactivo.",
+      fullDesc: "Tras el go-live: soporte mensual para mejoras, correcciones, rendimiento y backlog.\n\nConsultor Microsoft senior a demanda — sin contratar a tiempo completo.",
+      includes: [
+        "Horas de soporte mensuales",
+        "Mejoras de informes",
+        "Corrección de errores",
+        "Monitoreo de actualización",
+        "Revisión de salud mensual",
+        "Refinamiento de backlog"
+      ],
+      forWhom: "Clientes post proyecto",
+      timeline: "Mensual continuo"
+    },
+    ml: {
+      name: "Aprendizaje automático y analítica predictiva",
+      shortDesc: "Modelos que aprenden de su historial para demanda, riesgo y anomalías.",
+      fullDesc: "Sus datos ya muestran qué puede pasar. Modelos de predicción — ventas, inscripción, churn, crédito, anomalías — en Power BI y apps.\n\nExplicaciones claras, seguimiento de precisión y plan de reentrenamiento.",
+      includes: [
+        "Comprobación de caso de uso y datos",
+        "Entrenamiento en Azure ML o Microsoft Fabric",
+        "Pronóstico, clasificación y detección de anomalías",
+        "Resultados explicables en Power BI o apps",
+        "Monitoreo de precisión y plan de reentrenamiento",
+        "Documentación y entrega del modelo"
+      ],
+      forWhom: "Finanzas, operaciones, ventas y riesgo — al menos un año de datos",
+      timeline: "6–14 semanas"
+    },
+    "applied-ai": {
+      name: "IA aplicada y automatización inteligente",
+      shortDesc: "IA generativa, inteligencia documental y agentes en el flujo de trabajo actual.",
+      fullDesc: "IA práctica para facturas, contratos y formularios; Q&A de sus políticas; clasificación de solicitudes; borradores para aprobación. Azure OpenAI, Azure AI, AI Builder, Copilot Studio en su tenant.\n\nHumano en el circuito, reglas de uso, costos y calidad.",
+      includes: [
+        "Extracción de facturas, formularios y contratos",
+        "Asistentes de conocimiento en su contenido",
+        "Agentes IA con Copilot Studio",
+        "Pasos de revisión humana y reglas de aprobación",
+        "Política de uso de IA, costos y calidad",
+        "Integración con Power Automate, Teams y SharePoint"
+      ],
+      forWhom: "Operaciones, finanzas, RR. HH., legal, servicio — alto volumen de documentos o solicitudes",
+      timeline: "4–12 semanas"
+    },
+    legacy: {
+      name: "Modernización de sistemas legados",
+      shortDesc: "Migre bases antiguas, hojas y herramientas on-prem a una plataforma Microsoft moderna y segura.",
+      fullDesc: "Access, Excel/VBA, SharePoint on-prem y sistemas frágiles. Mapeamos, conservamos la lógica útil y reconstruimos en Power Platform, Azure, Dataverse o Fabric.\n\nEtapas planificadas con ejecución en paralelo; apagado tras validación; formación previa.",
+      includes: [
+        "Inventario y evaluación de sistemas actuales",
+        "Arquitectura objetivo y plan de migración por fases",
+        "Limpieza, migración y conciliación de datos",
+        "Reconstrucción en Power Platform, Azure o Fabric",
+        "Ejecución en paralelo y soporte de go-live",
+        "Plan de retiro de sistemas antiguos y formación"
+      ],
+      forWhom: "Organizaciones con Access, Excel/VBA legado, on-prem o apps fin de vida",
+      timeline: "8–24 semanas según alcance"
+    },
+    website: {
+      name: "Desarrollo de sitios web y aplicaciones web",
+      shortDesc: "Sitios y apps web modernos orientados a conversión — de diseño a lanzamiento.",
+      fullDesc: "Sitios y apps profesionales — premium, rápidos, que convierten. Marketing, inscripción, paneles, portales — listos para producción.\n\nDiseño responsive, backends seguros, pagos si hace falta, documentación post lanzamiento.",
+      includes: [
+        "Diseño UX/UI alineado a la marca",
+        "Desarrollo responsive de sitio o aplicación web",
+        "Backend seguro, formularios e integraciones",
+        "CMS o flujos de admin cuando se requiera",
+        "Rendimiento, bases SEO y soporte de lanzamiento",
+        "Documentación de entrega y formación"
+      ],
+      forWhom: "Empresas, academias y organizaciones que necesitan presencia digital o producto web",
+      timeline: "4–16 semanas según alcance"
+    },
+    mobile: {
+      name: "Desarrollo de apps móviles iOS y Android",
+      shortDesc: "Apps para iPhone, iPad y Android — en App Store hoy; Android / Google Play bajo solicitud.",
+      fullDesc: "Apps que familias y clientes usan — inscripción, entrenamiento, portales. Productos iOS en vivo; Android en el mismo proyecto.\n\nConexión a sitio, Firebase, Stripe, mensajería y analítica — móvil parte del sistema.",
+      includes: [
+        "Desarrollo iOS (iPhone/iPad) con envío a App Store",
+        "Desarrollo Android y Google Play bajo solicitud",
+        "Conectividad backend, auth y flujos seguros",
+        "Pagos, inscripción o entrenamiento según necesidad",
+        "Push, App Clips y funciones de plataforma según aplique",
+        "QA, soporte de lanzamiento y mantenimiento"
+      ],
+      forWhom: "Educación, servicios y organizaciones con móvil junto a web",
+      timeline: "6–20 semanas según plataformas y funciones"
+    }
+  }
+};
+
+export const homepage: Record<HomeLocale, HomeDict> = { en, az, ru, tr, ar, de, es };
