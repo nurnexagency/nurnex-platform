@@ -10,11 +10,12 @@ type Body = {
 };
 
 export async function POST(req: Request) {
+  // Web3Forms access keys are public client keys; keep a fallback so Netlify
+  // server functions never miss the env at runtime.
   const accessKey =
-    process.env.WEB3FORMS_ACCESS_KEY || process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
-  if (!accessKey) {
-    return NextResponse.json({ ok: false, error: "missing_access_key" }, { status: 500 });
-  }
+    process.env.WEB3FORMS_ACCESS_KEY ||
+    process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ||
+    "b02ddd50-bb27-4696-9163-abbfc7eda7c7";
 
   let body: Body;
   try {
