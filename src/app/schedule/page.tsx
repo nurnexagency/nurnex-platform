@@ -23,16 +23,33 @@ export default function SchedulePage() {
     const day = String(data.get("preferred_date") || "").trim();
     const clock = String(data.get("preferred_clock") || "").trim();
     const tz = String(data.get("timezone") || "").trim();
-    data.set("preferred_time", `${day} ${clock} ${tz}`.trim());
+    const preferred = `${day} ${clock} ${tz}`.trim();
+    data.set("preferred_time", preferred);
     data.set("form-name", FORM_NAME);
+    const payload = {
+      name: String(data.get("name") || "").trim(),
+      company: String(data.get("company") || "").trim(),
+      preferred_time: preferred,
+      contact: String(data.get("contact") || "").trim(),
+      _subject: "Nurnex discovery call request",
+      _template: "table",
+    };
     setStatus("sending");
     try {
-      const res = await fetch("/__forms.html", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(data as unknown as Record<string, string>).toString(),
-      });
-      if (!res.ok) throw new Error(String(res.status));
+      const [netlifyRes] = await Promise.all([
+        fetch("/__forms.html", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams(data as unknown as Record<string, string>).toString(),
+        }),
+        // Free inbox alert (Netlify email notify is Pro). First real submit confirms consulting@.
+        fetch("https://formsubmit.co/ajax/consulting@nurnex.com", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(payload),
+        }).catch(() => null),
+      ]);
+      if (!netlifyRes.ok) throw new Error(String(netlifyRes.status));
       form.reset();
       setStatus("sent");
     } catch {
