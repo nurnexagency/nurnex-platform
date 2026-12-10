@@ -21,5 +21,14 @@
       <input name="source" />
       <input name="consent" type="checkbox" />
     </form>
+    <!-- Keep field names in sync with src/app/schedule/page.tsx -->
+    <form name="discovery-call" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="discovery-call" />
+      <input name="bot-field" />
+      <input name="name" />
+      <input name="company" />
+      <input name="preferred_time" />
+      <input name="contact" />
+    </form>
   </body>
 </html>
