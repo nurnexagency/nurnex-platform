@@ -10,12 +10,10 @@ type Body = {
 };
 
 export async function POST(req: Request) {
-  // Web3Forms access keys are public client keys; keep a fallback so Netlify
-  // server functions never miss the env at runtime.
-  const accessKey =
-    process.env.WEB3FORMS_ACCESS_KEY ||
-    process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ||
-    "b02ddd50-bb27-4696-9163-abbfc7eda7c7";
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    return NextResponse.json({ ok: false, error: "missing_resend_key" }, { status: 500 });
+  }
 
   let body: Body;
   try {
@@ -27,44 +25,45 @@ export async function POST(req: Request) {
   const name = String(body.name || "").trim();
   const company = String(body.company || "").trim();
   const preferred_time = String(body.preferred_time || "").trim();
-  const contact = String(body.contact || "").trim();
+  const contact = String(body.contact || "").trim() || "—";
 
   if (!name || !company || !preferred_time) {
     return NextResponse.json({ ok: false, error: "missing_fields" }, { status: 400 });
   }
 
-  const payload: Record<string, string> = {
-    access_key: accessKey,
-    subject: "Nurnex discovery call request",
-    from_name: "nurnex.com /schedule",
-    name,
-    company,
-    preferred_time,
-    contact,
-  };
-  if (contact.includes("@")) payload.email = contact;
+  const text = [
+    "New discovery call request from nurnex.com/schedule",
+    "",
+    `Name: ${name}`,
+    `Company: ${company}`,
+    `Preferred time: ${preferred_time}`,
+    `Contact: ${contact}`,
+  ].join("\n");
 
   try {
-    const res = await fetch("https://api.web3forms.com/submit", {
+    const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
+        Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
-        Accept: "application/json",
-        "User-Agent": "NurnexSchedule/1.0",
-        Origin: "https://nurnex.com",
-        Referer: "https://nurnex.com/schedule",
       },
-      body: JSON.stringify(payload),
+      body: JSON.stringify({
+        // Until nurnex.com is verified in Resend, use their onboarding sender.
+        from: "Nurnex Schedule <beth.t@example.com>",
+        to: ["consulting@nurnex.com"],
+        subject: `Discovery call: ${name} · ${company}`,
+        text,
+      }),
     });
-    const data = (await res.json().catch(() => null)) as { success?: boolean; message?: string } | null;
-    if (!res.ok || !data?.success) {
+    const data = (await res.json().catch(() => null)) as { id?: string; message?: string } | null;
+    if (!res.ok) {
       return NextResponse.json(
-        { ok: false, error: data?.message || `web3forms_${res.status}` },
+        { ok: false, error: data?.message || `resend_${res.status}` },
         { status: 502 }
       );
     }
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true, id: data?.id });
   } catch {
-    return NextResponse.json({ ok: false, error: "web3forms_unreachable" }, { status: 502 });
+    return NextResponse.json({ ok: false, error: "resend_unreachable" }, { status: 502 });
   }
 }

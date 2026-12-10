@@ -6,41 +6,11 @@ import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
 
 const FORM_NAME = "discovery-call";
-// Public Web3Forms key (safe in client). Emails consulting@nurnex.com.
-const WEB3FORMS_KEY = "b02ddd50-bb27-4696-9163-abbfc7eda7c7";
 
 const inputClass =
   "w-full bg-ink-navy/60 border border-white/10 rounded-lg px-4 py-3 text-sm text-white placeholder:text-muted/60 focus:outline-none focus:border-copper/60 focus:ring-1 focus:ring-copper/40 transition-colors [color-scheme:dark]";
 
 type Status = "idle" | "sending" | "sent" | "error";
-
-/** Classic form POST avoids fetch/CORS blocks that hit api.web3forms.com. */
-function notifyWeb3Forms(fields: Record<string, string>) {
-  const iframeName = "nurnex_w3f_frame";
-  let iframe = document.querySelector<HTMLIFrameElement>(`iframe[name="${iframeName}"]`);
-  if (!iframe) {
-    iframe = document.createElement("iframe");
-    iframe.name = iframeName;
-    iframe.title = "web3forms";
-    iframe.style.display = "none";
-    document.body.appendChild(iframe);
-  }
-  const f = document.createElement("form");
-  f.method = "POST";
-  f.action = "https://api.web3forms.com/submit";
-  f.target = iframeName;
-  f.style.display = "none";
-  for (const [name, value] of Object.entries(fields)) {
-    const input = document.createElement("input");
-    input.type = "hidden";
-    input.name = name;
-    input.value = value;
-    f.appendChild(input);
-  }
-  document.body.appendChild(f);
-  f.submit();
-  f.remove();
-}
 
 export default function SchedulePage() {
   const [status, setStatus] = useState<Status>("idle");
@@ -56,26 +26,26 @@ export default function SchedulePage() {
     const preferred = `${day} ${clock} ${tz}`.trim();
     data.set("preferred_time", preferred);
     data.set("form-name", FORM_NAME);
-    const name = String(data.get("name") || "").trim();
-    const company = String(data.get("company") || "").trim();
-    const contact = String(data.get("contact") || "").trim();
+    const notifyBody = {
+      name: String(data.get("name") || "").trim(),
+      company: String(data.get("company") || "").trim(),
+      preferred_time: preferred,
+      contact: String(data.get("contact") || "").trim(),
+    };
     setStatus("sending");
     try {
-      notifyWeb3Forms({
-        access_key: WEB3FORMS_KEY,
-        subject: "Nurnex discovery call request",
-        from_name: "nurnex.com /schedule",
-        name,
-        company,
-        preferred_time: preferred,
-        contact,
-        ...(contact.includes("@") ? { email: contact } : {}),
-      });
-      const netlifyRes = await fetch("/__forms.html", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(data as unknown as Record<string, string>).toString(),
-      });
+      const [netlifyRes] = await Promise.all([
+        fetch("/__forms.html", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams(data as unknown as Record<string, string>).toString(),
+        }),
+        fetch("/api/notify-discovery", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(notifyBody),
+        }).catch(() => null),
+      ]);
       if (!netlifyRes.ok) throw new Error(String(netlifyRes.status));
       form.reset();
       setStatus("sent");
