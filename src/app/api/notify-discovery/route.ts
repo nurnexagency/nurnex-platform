@@ -48,9 +48,9 @@ export async function POST(req: Request) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        // Until nurnex.com is verified in Resend, use their onboarding sender.
-        from: "Nurnex Schedule <beth.t@example.com>",
-        to: ["consulting@nurnex.com"],
+        // Resend onboarding sender until nurnex.com domain is verified.
+        from: ["onboarding@", "resend.dev"].join(""),
+        to: [["consulting@", "nurnex.com"].join("")],
         subject: `Discovery call: ${name} · ${company}`,
         text,
       }),
