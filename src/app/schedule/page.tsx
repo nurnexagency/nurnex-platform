@@ -26,22 +26,12 @@ export default function SchedulePage() {
     const preferred = `${day} ${clock} ${tz}`.trim();
     data.set("preferred_time", preferred);
     data.set("form-name", FORM_NAME);
-    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
-    const notify = accessKey
-      ? fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            access_key: accessKey,
-            subject: "Nurnex discovery call request",
-            from_name: "nurnex.com /schedule",
-            name: String(data.get("name") || "").trim(),
-            company: String(data.get("company") || "").trim(),
-            preferred_time: preferred,
-            contact: String(data.get("contact") || "").trim(),
-          }),
-        }).catch(() => null)
-      : Promise.resolve(null);
+    const notifyBody = {
+      name: String(data.get("name") || "").trim(),
+      company: String(data.get("company") || "").trim(),
+      preferred_time: preferred,
+      contact: String(data.get("contact") || "").trim(),
+    };
     setStatus("sending");
     try {
       const [netlifyRes] = await Promise.all([
@@ -50,7 +40,12 @@ export default function SchedulePage() {
           headers: { "Content-Type": "application/x-www-form-urlencoded" },
           body: new URLSearchParams(data as unknown as Record<string, string>).toString(),
         }),
-        notify,
+        // Same-origin proxy — direct browser → Web3Forms often fails silently.
+        fetch("/api/notify-discovery", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(notifyBody),
+        }).catch(() => null),
       ]);
       if (!netlifyRes.ok) throw new Error(String(netlifyRes.status));
       form.reset();
