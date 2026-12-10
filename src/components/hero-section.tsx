@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import SunArc from "@/components/sun-arc";
-import { MOTTO } from "@/lib/brand";
 import { useI18n } from "@/lib/i18n/LanguageProvider";
 
 const orbitingDiamonds = [
@@ -245,7 +244,7 @@ function CompassRose() {
 }
 
 export default function HeroSection() {
-  const { t } = useI18n();
+  const { t, home } = useI18n();
   return (
     <section className="relative min-h-screen flex flex-col items-center justify-center bg-ink-navy overflow-hidden pt-20">
       {/* Gradient overlay */}
@@ -287,7 +286,7 @@ export default function HeroSection() {
             />
           </h1>
           <p className="font-display text-copper text-lg sm:text-2xl md:text-[1.75rem] font-light tracking-[0.2em] [text-shadow:0_2px_14px_rgba(10,31,51,0.95),0_0_4px_rgba(10,31,51,0.8)]">
-            {MOTTO}
+            {home.common.motto}
           </p>
         </motion.div>
 

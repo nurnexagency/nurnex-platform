@@ -2,6 +2,7 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
+import { useI18n } from "@/lib/i18n/LanguageProvider";
 
 function AnimatedCounter({ target, suffix = "" }: { target: string; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -32,14 +33,10 @@ function AnimatedCounter({ target, suffix = "" }: { target: string; suffix?: str
   return <span ref={ref}>{count}{suffix}</span>;
 }
 
-const stats = [
-  { value: "5", label: "Regional Hubs", suffix: "" },
-  { value: "15", label: "Service Lines", suffix: "" },
-  { value: "5", label: "Industries Served", suffix: "" },
-  { value: "1", label: "USA Headquarters", suffix: "" },
-];
-
 export default function AboutSection() {
+  const { home } = useI18n();
+  const { about } = home;
+
   return (
     <section id="about" className="relative py-20 sm:py-28 bg-ink-navy overflow-hidden">
       {/* Horizontal ruled-paper pattern */}
@@ -56,16 +53,16 @@ export default function AboutSection() {
           className="text-center mb-14 sm:mb-20"
         >
           <p className="text-copper text-sm tracking-[0.3em] uppercase mb-3">
-            Our Edge
+            {about.eyebrow}
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white">
-            Why Nurnex
+            {about.title}
           </h2>
         </motion.div>
 
         {/* Stats */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8 mb-16 sm:mb-20">
-          {stats.map((stat, i) => (
+          {about.stats.map((stat, i) => (
             <motion.div
               key={stat.label}
               initial={{ opacity: 0, scale: 0.5 }}
@@ -75,7 +72,7 @@ export default function AboutSection() {
               className="text-center"
             >
               <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-copper mb-2 digital-ticker">
-                <AnimatedCounter target={stat.value} suffix={stat.suffix} />
+                <AnimatedCounter target={stat.value} suffix="" />
               </div>
               <p className="text-muted text-sm">{stat.label}</p>
             </motion.div>
@@ -84,14 +81,7 @@ export default function AboutSection() {
 
         {/* Value propositions */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[
-            { title: "Enterprise Architecture", desc: "US enterprise-grade delivery quality — governed data models, proper security, and scalable foundations — without Big-4 overhead." },
-            { title: "Microsoft, AI + Digital Products", desc: "Power BI, Power Platform, Azure, AI and machine learning, and legacy modernization — plus websites and iOS & Android apps when you need the full stack." },
-            { title: "Cross-Border Delivery", desc: "Headquartered in the USA with hubs across Europe, the Middle East, and Western Asia — we deliver where your business operates." },
-            { title: "Fixed-Price Clarity", desc: "Every engagement starts with a Discovery Sprint. You get a clear scope, fixed price, and no surprises — before any major build begins." },
-            { title: "Supervised Quality", desc: "Senior-led architecture with review gates at every stage. Your solutions are built to last, not patched together by juniors." },
-            { title: "Enablement Focus", desc: "We don't just build — we train your team so solutions stick after we leave. Knowledge transfer is part of every engagement." },
-          ].map((item, i) => (
+          {about.values.map((item, i) => (
             <motion.div
               key={item.title}
               initial={{ opacity: 0, y: 30 }}

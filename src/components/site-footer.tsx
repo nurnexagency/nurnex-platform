@@ -1,13 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { MOTTO } from "@/lib/brand";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_TEL } from "@/lib/contact";
 import { useI18n } from "@/lib/i18n/LanguageProvider";
 import SocialLinks from "./social-links";
 
 export default function SiteFooter() {
-  const { t } = useI18n();
+  const { t, home } = useI18n();
   const year = new Date().getFullYear();
 
   const navLinks = [
@@ -18,7 +17,7 @@ export default function SiteFooter() {
     { label: t.nav.regions, href: "/#regions" },
     { label: t.nav.servicesAmbassador, href: "/#ambassadors" },
     { label: t.nav.contact, href: "/#contact" },
-    { label: "Partner Portal", href: "https://portal.nurnex.com" },
+    { label: home.common.partnerPortal, href: "https://portal.nurnex.com" },
   ];
 
   return (
@@ -38,7 +37,7 @@ export default function SiteFooter() {
               />
             </div>
             <p className="text-muted text-sm leading-relaxed max-w-md">
-              {t.footer.blurb} {MOTTO}
+              {t.footer.blurb} {home.common.motto}
             </p>
           </div>
 
@@ -104,7 +103,7 @@ export default function SiteFooter() {
             >
               Terms
             </a>
-            <p className="font-display text-copper/80 text-xs tracking-[0.15em]">{MOTTO}</p>
+            <p className="font-display text-copper/80 text-xs tracking-[0.15em]">{home.common.motto}</p>
           </div>
         </div>
       </div>

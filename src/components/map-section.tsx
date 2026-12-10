@@ -1,52 +1,27 @@
 "use client";
 
 import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useMemo } from "react";
 import StarCompassBg from "@/components/bg/star-compass-bg";
+import { useI18n } from "@/lib/i18n/LanguageProvider";
 
-const cities = [
-  {
-    name: "Boston",
-    region: "USA Headquarters",
-    coverage: "Americas & global operations",
-    x: 250,
-    y: 175,
-    isHQ: true,
-  },
-  {
-    name: "Warsaw",
-    region: "Europe Hub",
-    coverage: "EU & Northern Europe",
-    x: 540,
-    y: 140,
-    isHQ: false,
-  },
-  {
-    name: "Istanbul",
-    region: "Turkey Hub",
-    coverage: "Turkey, Balkans & Eastern Mediterranean",
-    x: 556,
-    y: 166,
-    isHQ: false,
-    labelBelow: true,
-  },
-  {
-    name: "Baku",
-    region: "Western Asia Hub",
-    coverage: "Caucasus & Central Asia",
-    x: 598,
-    y: 165,
-    isHQ: false,
-  },
-  {
-    name: "Dubai",
-    region: "Middle East Hub",
-    coverage: "GCC & MENA region",
-    x: 648,
-    y: 215,
-    isHQ: false,
-  },
+const cityLayout = [
+  { x: 250, y: 175, isHQ: true as const },
+  { x: 540, y: 140, isHQ: false as const },
+  { x: 556, y: 166, isHQ: false as const, labelBelow: true as const },
+  { x: 598, y: 165, isHQ: false as const },
+  { x: 648, y: 215, isHQ: false as const },
 ];
+
+type MapCity = {
+  name: string;
+  region: string;
+  coverage: string;
+  x: number;
+  y: number;
+  isHQ: boolean;
+  labelBelow?: boolean;
+};
 
 const flightPaths = [
   { d: "M250,175 Q395,55 540,140", primary: true, delay: 0.3 },
@@ -64,7 +39,7 @@ const latLines = [67, 167, 267, 367, 467];
 const lonLines = [56, 139, 222, 306, 389, 472, 556, 639, 722, 806, 889];
 const EQUATOR_Y = 267;
 
-function WorldMap({ inView }: { inView: boolean }) {
+function WorldMap({ inView, cities }: { inView: boolean; cities: MapCity[] }) {
   return (
     <svg viewBox="0 0 1000 500" className="w-full h-auto" fill="none">
       <defs>
@@ -471,6 +446,18 @@ function WorldMap({ inView }: { inView: boolean }) {
 }
 
 export default function MapSection() {
+  const { home } = useI18n();
+  const { map } = home;
+
+  const cities = useMemo<MapCity[]>(
+    () =>
+      map.cities.map((c, i) => ({
+        ...c,
+        ...cityLayout[i],
+      })),
+    [map.cities]
+  );
+
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -501,17 +488,17 @@ export default function MapSection() {
           className="text-center mb-14 sm:mb-20"
         >
           <p className="text-copper text-sm tracking-[0.3em] uppercase mb-3">
-            Global Presence
+            {map.eyebrow}
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white">
-            Where We Operate
+            {map.title}
           </h2>
         </motion.div>
 
         {/* Map container with vignette */}
         <div ref={ref} className="relative">
           <div className="relative rounded-xl overflow-hidden">
-            <WorldMap inView={inView} />
+            <WorldMap inView={inView} cities={cities} />
             {/* Vignette overlay */}
             <div
               className="absolute inset-0 pointer-events-none rounded-xl"

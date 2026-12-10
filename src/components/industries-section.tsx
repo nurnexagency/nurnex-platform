@@ -1,59 +1,48 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useI18n } from "@/lib/i18n/LanguageProvider";
 
-const industries = [
-  {
-    name: "Financial Services",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-6 h-6">
-        <path d="M2 20h20M5 20V8l7-5 7 5v12" />
-        <rect x="9" y="12" width="6" height="8" />
-        <path d="M9 8h6" />
-      </svg>
-    ),
-  },
-  {
-    name: "Healthcare",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-6 h-6">
-        <path d="M8 2h8v6h6v8h-6v6H8v-6H2V8h6Z" />
-      </svg>
-    ),
-  },
-  {
-    name: "Education",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-6 h-6">
-        <path d="M22 10l-10-6L2 10l10 6 10-6Z" />
-        <path d="M6 12v5c3 3 9 3 12 0v-5" />
-        <path d="M22 10v6" />
-      </svg>
-    ),
-  },
-  {
-    name: "Logistics",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-6 h-6">
-        <rect x="1" y="3" width="15" height="13" rx="1" />
-        <path d="M16 8h4l3 3v5h-7V8Z" />
-        <circle cx="5.5" cy="18.5" r="2.5" />
-        <circle cx="18.5" cy="18.5" r="2.5" />
-      </svg>
-    ),
-  },
-  {
-    name: "Government",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-6 h-6">
-        <path d="M3 21h18M3 10h18M5 6l7-3 7 3" />
-        <path d="M4 10v11M8 10v11M12 10v11M16 10v11M20 10v11" />
-      </svg>
-    ),
-  },
+const industryIcons = [
+  (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-6 h-6" key="fin">
+      <path d="M2 20h20M5 20V8l7-5 7 5v12" />
+      <rect x="9" y="12" width="6" height="8" />
+      <path d="M9 8h6" />
+    </svg>
+  ),
+  (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-6 h-6" key="health">
+      <path d="M8 2h8v6h6v8h-6v6H8v-6H2V8h6Z" />
+    </svg>
+  ),
+  (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-6 h-6" key="edu">
+      <path d="M22 10l-10-6L2 10l10 6 10-6Z" />
+      <path d="M6 12v5c3 3 9 3 12 0v-5" />
+      <path d="M22 10v6" />
+    </svg>
+  ),
+  (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-6 h-6" key="log">
+      <rect x="1" y="3" width="15" height="13" rx="1" />
+      <path d="M16 8h4l3 3v5h-7V8Z" />
+      <circle cx="5.5" cy="18.5" r="2.5" />
+      <circle cx="18.5" cy="18.5" r="2.5" />
+    </svg>
+  ),
+  (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-6 h-6" key="gov">
+      <path d="M3 21h18M3 10h18M5 6l7-3 7 3" />
+      <path d="M4 10v11M8 10v11M12 10v11M16 10v11M20 10v11" />
+    </svg>
+  ),
 ];
 
 export default function IndustriesSection() {
+  const { home } = useI18n();
+  const { industries } = home;
+
   return (
     <section className="relative py-16 sm:py-24 bg-dark-bg border-y border-white/5 overflow-hidden">
       {/* Radial copper gradient */}
@@ -69,17 +58,17 @@ export default function IndustriesSection() {
           className="text-center mb-10 sm:mb-14"
         >
           <p className="text-copper text-sm tracking-[0.3em] uppercase mb-3">
-            Sector Expertise
+            {industries.eyebrow}
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white">
-            Industries We Serve
+            {industries.title}
           </h2>
         </motion.div>
 
         <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
-          {industries.map((industry, i) => (
+          {industries.items.map((name, i) => (
             <motion.div
-              key={industry.name}
+              key={name}
               initial={{ opacity: 0, scale: 0 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
@@ -87,10 +76,10 @@ export default function IndustriesSection() {
               className="flex items-center gap-3 bg-card-bg border border-white/5 rounded-full px-6 py-3 hover:border-copper/30 hover:shadow-[0_4px_20px_rgba(196,120,43,0.1)] transition-all duration-300 group cursor-default"
             >
               <span className="text-copper group-hover:scale-110 transition-transform">
-                {industry.icon}
+                {industryIcons[i]}
               </span>
               <span className="text-white text-sm font-medium">
-                {industry.name}
+                {name}
               </span>
             </motion.div>
           ))}

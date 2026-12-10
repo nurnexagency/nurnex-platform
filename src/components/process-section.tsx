@@ -1,41 +1,21 @@
 "use client";
 
 import { motion, useInView } from "framer-motion";
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import CurrentFlowBg from "@/components/bg/current-flow-bg";
+import { useI18n } from "@/lib/i18n/LanguageProvider";
 
-const phases = [
-  {
-    num: "01",
-    tag: "INITIATION",
-    title: "Ambassador or Direct Intake",
-    summary: "Start with a Nurnex Ambassador in your region — or email us directly. Both paths lead to the same discovery process.",
-    details: [
-      "Prefer a local partner? Your ambassador provides a confidential briefing on our capabilities and gathers context so the first technical call is already focused.",
-      "Prefer to go direct? Email consulting@nurnex.com (or use Email Us to Schedule on this site) — we open the same Discovery Sprint path without an intermediary.",
-      "Either way, you get a dedicated liaison through the engagement so communication stays clear between your team and ours.",
-    ],
-    icon: (
+const phaseIcons: ReactNode[] = [
+  (
       <svg viewBox="0 0 32 32" fill="none" className="w-full h-full">
         <circle cx="16" cy="10" r="5" stroke="#C4782B" strokeWidth="1.5" fill="none" />
         <path d="M6 28c0-5.523 4.477-10 10-10s10 4.477 10 10" stroke="#C4782B" strokeWidth="1.5" fill="none" />
         <circle cx="26" cy="8" r="3" stroke="#C4782B" strokeWidth="1" fill="none" opacity="0.5" />
         <path d="M23 18c2.5-1 5-0.5 7 1" stroke="#C4782B" strokeWidth="1" fill="none" opacity="0.5" />
       </svg>
-    ),
-  },
-  {
-    num: "02",
-    tag: "DIAGNOSIS",
-    title: "Discovery & Deep Dive",
-    summary: "A structured first call to map your challenges — followed by a two-week preliminary discovery with temporary access to your environment.",
-    details: [
-      "The first call is diagnostic: we identify problems, pain points, and the gap between your current state and desired outcomes.",
-      "Nurnex requests temporary, scoped access to relevant systems. Our team conducts a methodical assessment — no guesswork.",
-      "Within two weeks, we deliver a comprehensive preliminary findings report covering technical debt, quick wins, and strategic opportunities.",
-    ],
-    icon: (
-      <svg viewBox="0 0 32 32" fill="none" className="w-full h-full">
+  ),
+  (
+    <svg viewBox="0 0 32 32" fill="none" className="w-full h-full">
         <circle cx="16" cy="16" r="10" stroke="#C4782B" strokeWidth="1.5" fill="none" />
         <circle cx="16" cy="16" r="4" stroke="#C4782B" strokeWidth="1" fill="none" />
         <line x1="16" y1="6" x2="16" y2="2" stroke="#C4782B" strokeWidth="1.5" />
@@ -43,40 +23,18 @@ const phases = [
         <line x1="6" y1="16" x2="2" y2="16" stroke="#C4782B" strokeWidth="1.5" />
         <line x1="30" y1="16" x2="26" y2="16" stroke="#C4782B" strokeWidth="1.5" />
       </svg>
-    ),
-  },
-  {
-    num: "03",
-    tag: "PROPOSAL",
-    title: "Full Offer & Architecture",
-    summary: "We present a fixed-scope proposal: the complete picture, project timeline, team composition, tooling, and delivery methodology.",
-    details: [
-      "A formal proposal meeting covers the full solution architecture, milestones, deliverables, and the exact team members who will support your project.",
-      "You see the complete picture: project timeline, bi-weekly client check-ins, escalation paths, and how we measure success at each stage.",
-      "We outline how quality is governed: one project board for every task, comment, and change request, and documentation for every finding — fully transparent.",
-    ],
-    icon: (
-      <svg viewBox="0 0 32 32" fill="none" className="w-full h-full">
+  ),
+  (
+    <svg viewBox="0 0 32 32" fill="none" className="w-full h-full">
         <rect x="5" y="3" width="22" height="26" rx="2" stroke="#C4782B" strokeWidth="1.5" fill="none" />
         <line x1="10" y1="10" x2="22" y2="10" stroke="#C4782B" strokeWidth="1" opacity="0.6" />
         <line x1="10" y1="14" x2="22" y2="14" stroke="#C4782B" strokeWidth="1" opacity="0.6" />
         <line x1="10" y1="18" x2="18" y2="18" stroke="#C4782B" strokeWidth="1" opacity="0.6" />
         <path d="M13 23l2 2 4-4" stroke="#C4782B" strokeWidth="1.5" />
       </svg>
-    ),
-  },
-  {
-    num: "04",
-    tag: "EXECUTION",
-    title: "Build, Review, Deliver",
-    summary: "A supervised delivery cycle with a dedicated Project Manager, QA Analyst, and bi-weekly client meetings — nothing ships without review gates.",
-    details: [
-      "Every project is led by a Project Manager who owns the schedule and a QA Analyst who controls every change before it reaches your environment.",
-      "Bi-weekly meetings with your team ensure alignment. Your ambassador stays the direct bridge — no chasing emails or waiting for updates.",
-      "All work is documented as we build. Every task, comment, and decision lives on the project board — creating a complete audit trail you own.",
-    ],
-    icon: (
-      <svg viewBox="0 0 32 32" fill="none" className="w-full h-full">
+  ),
+  (
+    <svg viewBox="0 0 32 32" fill="none" className="w-full h-full">
         <rect x="3" y="6" width="26" height="20" rx="2" stroke="#C4782B" strokeWidth="1.5" fill="none" />
         <line x1="3" y1="12" x2="29" y2="12" stroke="#C4782B" strokeWidth="1" opacity="0.4" />
         <rect x="6" y="15" width="5" height="3" rx="0.5" fill="#C4782B" opacity="0.5" />
@@ -85,59 +43,47 @@ const phases = [
         <rect x="6" y="20" width="5" height="3" rx="0.5" fill="#C4782B" opacity="0.3" />
         <rect x="13" y="20" width="5" height="3" rx="0.5" fill="#C4782B" opacity="0.6" />
       </svg>
-    ),
-  },
-  {
-    num: "05",
-    tag: "HANDOVER",
-    title: "Complete Ownership Transfer",
-    summary: "Everything we built, documented, and tracked becomes yours — a full project board and documentation, written as we build and handed over to you.",
-    details: [
-      "On completion, you receive the full documentation: architecture decisions, runbooks, configuration guides, and lessons learned.",
-      "Your project board with every task, status change, comment, and resolution is handed over — a complete project history for audit or future reference.",
-      "Knowledge transfer sessions ensure your internal team can operate, modify, and extend everything independently.",
-    ],
-    icon: (
-      <svg viewBox="0 0 32 32" fill="none" className="w-full h-full">
+  ),
+  (
+    <svg viewBox="0 0 32 32" fill="none" className="w-full h-full">
         <path d="M8 16l4 4 8-8" stroke="#C4782B" strokeWidth="2" />
         <circle cx="16" cy="16" r="13" stroke="#C4782B" strokeWidth="1.5" fill="none" />
         <path d="M16 3v3M16 26v3M3 16h3M26 16h3" stroke="#C4782B" strokeWidth="1" opacity="0.3" />
       </svg>
-    ),
-  },
-  {
-    num: "06",
-    tag: "CONTINUITY",
-    title: "Retainer & Long-Term Support",
-    summary: "Choose ongoing managed support or on-call maintenance — your systems stay healthy, your documentation stays current, your team stays enabled.",
-    details: [
-      "Monthly retainer options give you dedicated support hours for enhancements, monitoring, and proactive health checks.",
-      "On-call maintenance is available for organizations that prefer pay-per-incident flexibility — with priority SLA response times.",
-      "Whether short-term or long-term, every client retains full access to all documentation, configurations, and project artifacts — forever.",
-    ],
-    icon: (
-      <svg viewBox="0 0 32 32" fill="none" className="w-full h-full">
+  ),
+  (
+    <svg viewBox="0 0 32 32" fill="none" className="w-full h-full">
         <circle cx="16" cy="16" r="12" stroke="#C4782B" strokeWidth="1.5" fill="none" />
         <path d="M16 8v8l5 3" stroke="#C4782B" strokeWidth="1.5" />
         <circle cx="16" cy="16" r="2" fill="#C4782B" />
         <path d="M4 16a12 12 0 0 1 12-12" stroke="#C4782B" strokeWidth="2" opacity="0.3" strokeDasharray="3 3" />
       </svg>
-    ),
-  },
+  ),
 ];
 
-const toolBadges = [
-  { name: "Documentation", desc: "Written as We Build, Yours to Keep" },
-  { name: "Project Board", desc: "Every Task & Change Tracked" },
-  { name: "Bi-Weekly Reviews", desc: "Client Alignment Meetings" },
-  { name: "Review Gates", desc: "QA-Controlled Deployments" },
-];
+type PhaseView = {
+  num: string;
+  tag: string;
+  title: string;
+  summary: string;
+  details: string[];
+  icon: ReactNode;
+};
 
-function PhaseCard({ phase, index, isExpanded, onToggle }: {
-  phase: typeof phases[0];
+function PhaseCard({
+  phase,
+  index,
+  isExpanded,
+  onToggle,
+  seeDetails,
+  collapse,
+}: {
+  phase: PhaseView;
   index: number;
   isExpanded: boolean;
   onToggle: () => void;
+  seeDetails: string;
+  collapse: string;
 }) {
   return (
     <motion.div
@@ -152,7 +98,7 @@ function PhaseCard({ phase, index, isExpanded, onToggle }: {
         role="button"
         tabIndex={0}
         aria-expanded={isExpanded}
-        aria-label={`${phase.title}. ${isExpanded ? "Collapse" : "See details"}`}
+        aria-label={`${phase.title}. ${isExpanded ? collapse : seeDetails}`}
         onClick={onToggle}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
@@ -227,7 +173,7 @@ function PhaseCard({ phase, index, isExpanded, onToggle }: {
                 ▼
               </motion.span>
               <span className="text-copper/60 text-xs tracking-wide">
-                {isExpanded ? "Collapse" : "See details"}
+                {isExpanded ? collapse : seeDetails}
               </span>
             </div>
           </div>
@@ -238,6 +184,13 @@ function PhaseCard({ phase, index, isExpanded, onToggle }: {
 }
 
 export default function ProcessSection() {
+  const { home } = useI18n();
+  const { process } = home;
+  const phases: PhaseView[] = process.phases.map((p, i) => ({
+    ...p,
+    icon: phaseIcons[i],
+  }));
+
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
   const sectionRef = useRef(null);
   const inView = useInView(sectionRef, { once: true, margin: "-100px" });
@@ -266,15 +219,13 @@ export default function ProcessSection() {
           className="text-center mb-6"
         >
           <p className="text-copper text-sm tracking-[0.3em] uppercase mb-3">
-            Our Methodology
+            {process.eyebrow}
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
-            How We Work
+            {process.title}
           </h2>
           <p className="text-muted text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-            Every engagement follows a proven six-phase methodology — from first introduction
-            through long-term support. You can start via a regional Ambassador or email us
-            directly; both routes enter the same process. Click any phase for details.
+            {process.intro}
           </p>
         </motion.div>
 
@@ -300,6 +251,8 @@ export default function ProcessSection() {
                 index={i}
                 isExpanded={expandedIndex === i}
                 onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
+                seeDetails={process.seeDetails}
+                collapse={process.collapse}
               />
             ))}
           </div>
@@ -314,10 +267,10 @@ export default function ProcessSection() {
           className="mt-16 sm:mt-20"
         >
           <p className="text-center text-white/55 text-xs tracking-[0.3em] uppercase mb-6">
-            Governance & Transparency Stack
+            {process.governanceTitle}
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-            {toolBadges.map((tool, i) => (
+            {process.governance.map((tool, i) => (
               <motion.div
                 key={tool.name}
                 initial={{ opacity: 0, scale: 0.9 }}
@@ -346,13 +299,13 @@ export default function ProcessSection() {
           className="mt-12 text-center"
         >
           <p className="text-muted text-sm mb-5 max-w-lg mx-auto">
-            Every deliverable, every decision, every line of documentation — yours to keep, regardless of engagement length.
+            {process.ctaBody}
           </p>
           <a
             href="#contact"
             className="inline-block bg-copper hover:bg-copper/90 text-white px-8 py-3.5 rounded-lg font-medium tracking-wide transition-all hover:shadow-lg hover:shadow-copper/20 text-sm cta-float"
           >
-            Start With a Discovery Call
+            {process.cta}
           </a>
         </motion.div>
       </div>

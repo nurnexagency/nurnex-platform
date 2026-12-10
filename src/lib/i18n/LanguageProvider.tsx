@@ -9,6 +9,7 @@ import {
   useState,
 } from "react";
 import { dictionaries, LOCALES, type Dict, type Locale } from "./dictionaries";
+import { homepage, type HomeDict } from "./homepage";
 
 const STORAGE_KEY = "nurnex-locale";
 
@@ -16,6 +17,7 @@ type Ctx = {
   locale: Locale;
   setLocale: (locale: Locale) => void;
   t: Dict;
+  home: HomeDict;
   dir: "ltr" | "rtl";
 };
 
@@ -54,7 +56,13 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   }, [locale, dir]);
 
   const value = useMemo(
-    () => ({ locale, setLocale, t: dictionaries[locale], dir }),
+    () => ({
+      locale,
+      setLocale,
+      t: dictionaries[locale],
+      home: homepage[locale],
+      dir,
+    }),
     [locale, setLocale, dir]
   );
 

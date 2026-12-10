@@ -2,73 +2,38 @@
 
 import { motion } from "framer-motion";
 import BlueprintBg from "@/components/bg/blueprint-bg";
+import { useI18n } from "@/lib/i18n/LanguageProvider";
 
-const projects = [
-  {
-    client: "DOM Tech Academy",
-    category: "Education · STEM",
-    title: "Website + iOS App + Microsoft Support",
-    description:
-      "End-to-end digital product delivery for a robotics and coding academy: a production website for programs and enrollment, plus a mobile app on the App Store for applications, billing, and family workflows.",
-    stack: ["Website", "iOS App", "Enrollment", "Stripe Billing", "Firebase"],
-    support: [
-      "Workflow & Approval Automation",
-      "Power BI Executive Dashboards",
-    ],
-    links: [
-      { label: "Live Website", href: "https://domtechacademy.com/" },
-      {
-        label: "App Store",
-        href: "https://apps.apple.com/us/app/dom-tech-academy/id6787835656",
-      },
-    ],
-    accent: "from-copper/20 to-transparent",
-  },
-  {
-    client: "DOM Chess Academy",
-    category: "Education · Chess",
-    title: "iOS Training App + Ongoing Analytics Support",
-    description:
-      "A family-safe chess training app for young players — puzzles, memory drills, session tracking, and academy enrollment flows — published on the App Store and backed by Microsoft analytics and automation support.",
-    stack: ["iOS App", "Training Modules", "Local Progress", "Enrollment"],
-    support: [
-      "Workflow & Approval Automation",
-      "Power BI Executive Dashboards",
-    ],
-    links: [
-      {
-        label: "App Store",
-        href: "https://apps.apple.com/us/app/dom-chess-academy/id6770395352",
-      },
-    ],
-    accent: "from-white/10 to-transparent",
-  },
-  {
-    client: "Voiceido",
-    category: "AI · OCR",
-    title: "Product Website",
-    description:
-      "Live product website for Voiceido — OCR AI that helps people capture, read, and understand information around them. From capture to intelligent analysis, with clear paths to add the Chrome extension and download for Mac, and privacy-first positioning for what stays on-device.",
-    stack: ["Website", "Product Positioning", "Chrome CTA", "Mac Download"],
-    support: [],
-    links: [{ label: "Live Website", href: "https://voiceido.com/" }],
-    accent: "from-copper/15 to-transparent",
-  },
-  {
-    client: "Regional Operations Client",
-    category: "Microsoft · Analytics",
-    title: "Power BI Executive Suite + Approval Automation",
-    description:
-      "Anonymized engagement for a multi-entity operations team: governed Power BI executive dashboards replaced spreadsheet reporting, with Power Automate approval workflows and documented handoff so leadership trusts a single source of truth.",
-    stack: ["Power BI", "Data Modeling", "Row-Level Security", "Power Automate"],
-    support: ["Managed Support Retainer", "Bi-Weekly Health Reviews"],
-    links: [],
-    accent: "from-copper/10 to-transparent",
-    note: "Client name withheld under NDA. Outcomes: trusted monthly KPIs and audit-ready approval trails.",
-  },
+const PROJECT_HREFS: string[][] = [
+  [
+    "https://domtechacademy.com/",
+    "https://apps.apple.com/us/app/dom-tech-academy/id6787835656",
+  ],
+  ["https://apps.apple.com/us/app/dom-chess-academy/id6770395352"],
+  ["https://voiceido.com/"],
+  [],
+];
+
+const PROJECT_ACCENTS = [
+  "from-copper/20 to-transparent",
+  "from-white/10 to-transparent",
+  "from-copper/15 to-transparent",
+  "from-copper/10 to-transparent",
 ];
 
 export default function PortfolioSection() {
+  const { home } = useI18n();
+  const { work } = home;
+
+  const projects = work.projects.map((project, i) => ({
+    ...project,
+    accent: PROJECT_ACCENTS[i] ?? "from-copper/10 to-transparent",
+    links: project.links.map((link, j) => ({
+      label: link.label,
+      href: PROJECT_HREFS[i]?.[j] ?? "",
+    })),
+  }));
+
   return (
     <section id="work" className="relative py-20 sm:py-28 bg-dark-bg overflow-hidden">
       <BlueprintBg />
@@ -91,15 +56,13 @@ export default function PortfolioSection() {
           className="text-center mb-14 sm:mb-20"
         >
           <p className="text-copper text-sm tracking-[0.3em] uppercase mb-3">
-            Selected Work
+            {work.eyebrow}
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
-            Selected Digital Products &amp; Microsoft Delivery
+            {work.title}
           </h2>
           <p className="text-muted text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-            Live product websites and iOS apps we shipped, plus anonymized
-            Microsoft analytics and automation delivery. Android / Google Play
-            builds are available on request alongside iOS.
+            {work.intro}
           </p>
         </motion.div>
 
@@ -127,7 +90,7 @@ export default function PortfolioSection() {
                     {project.category}
                   </span>
                   <span className="text-white/50 text-[11px] tracking-wider uppercase">
-                    {project.links.length ? "Live Product" : "Confidential"}
+                    {project.links.length ? work.liveProduct : work.confidential}
                   </span>
                 </div>
 
@@ -138,13 +101,13 @@ export default function PortfolioSection() {
                 <p className="text-muted text-sm leading-relaxed mb-4 flex-1">
                   {project.description}
                 </p>
-                {"note" in project && project.note ? (
+                {project.note ? (
                   <p className="text-muted/70 text-xs italic mb-6">{project.note}</p>
                 ) : null}
 
                 <div className="mb-5">
                   <p className="text-white/55 text-[11px] tracking-[0.2em] uppercase mb-2.5">
-                    Built
+                    {work.built}
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {project.stack.map((tag) => (
@@ -161,7 +124,7 @@ export default function PortfolioSection() {
                 {project.support.length > 0 ? (
                   <div className="mb-7">
                     <p className="text-white/55 text-[11px] tracking-[0.2em] uppercase mb-2.5">
-                      Ongoing Microsoft Support
+                      {work.ongoingSupport}
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {project.support.map((item) => (
@@ -195,9 +158,7 @@ export default function PortfolioSection() {
                   </div>
                 ) : (
                   <div className="mt-auto pt-5 border-t border-white/10">
-                    <p className="text-muted text-xs">
-                      Reference available under NDA on request.
-                    </p>
+                    <p className="text-muted text-xs">{work.referenceNda}</p>
                   </div>
                 )}
               </div>

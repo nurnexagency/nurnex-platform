@@ -1,24 +1,32 @@
 "use client";
 
-import { useState, useEffect, useCallback, useId } from "react";
+import { useState, useEffect, useCallback, useId, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import ConstellationBg from "@/components/bg/constellation-bg";
 import { CATALOGUE_URL } from "@/lib/contact";
 import { useI18n } from "@/lib/i18n/LanguageProvider";
+import type { ServiceCardId } from "@/lib/i18n/homepage";
 
-interface ServiceData {
+type ServiceCategory = "microsoft" | "data" | "ai" | "digital";
+
+interface ServiceMeta {
+  id: ServiceCardId;
+  category: ServiceCategory;
   icon: React.ReactNode;
+}
+
+interface ServiceData extends ServiceMeta {
   name: string;
   shortDesc: string;
   fullDesc: string;
   includes: string[];
   forWhom: string;
   timeline: string;
-  category: "microsoft" | "data" | "ai" | "digital";
 }
 
-const services: ServiceData[] = [
+const SERVICE_META: ServiceMeta[] = [
   {
+    id: "discovery",
     category: "microsoft",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-7 h-7" aria-hidden>
@@ -26,21 +34,9 @@ const services: ServiceData[] = [
         <circle cx="12" cy="11" r="1" fill="currentColor" />
       </svg>
     ),
-    name: "Discovery & Roadmap Sprint",
-    shortDesc: "Rapid assessment of your data landscape with a prioritized transformation roadmap.",
-    fullDesc:
-      "A focused 1-week engagement where we assess your current Microsoft environment, interview key stakeholders, and deliver a prioritized roadmap with architecture recommendations and a fixed-price quote for implementation.\n\nWe dig into your existing M365 tenant, data sources, and application landscape to identify the highest-ROI opportunities. You walk away with a clear, actionable plan — not a 100-page report that gathers dust.",
-    includes: [
-      "Stakeholder interviews",
-      "M365 / data / apps assessment",
-      "Prioritized use-case backlog ranked by ROI",
-      "Architecture and licensing sketch",
-      "90-day implementation roadmap",
-    ],
-    forWhom: "CTOs, IT Directors, Digital Transformation leads",
-    timeline: "1–2 weeks",
   },
   {
+    id: "powerbi-exec",
     category: "microsoft",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-7 h-7" aria-hidden>
@@ -48,22 +44,9 @@ const services: ServiceData[] = [
         <path d="M7 14l3-3 2 2 5-5" />
       </svg>
     ),
-    name: "Power BI Executive Dashboards",
-    shortDesc: "Real-time analytics and KPI dashboards that drive executive decision-making.",
-    fullDesc:
-      "Replace scattered Excel reports with a single source of truth. We design and build governed Power BI dashboards that leadership actually trusts — with proper data modeling, security, and automated refresh.\n\nFrom KPI discovery through to production deployment, we build dashboards that answer real business questions and update automatically so you never have to chase numbers again.",
-    includes: [
-      "KPI discovery workshop",
-      "Semantic data model",
-      "3–8+ dashboard pages",
-      "Row-level security",
-      "Automated refresh",
-      "Documentation and handoff training",
-    ],
-    forWhom: "CFOs, COOs, department heads, BI managers",
-    timeline: "3–12 weeks depending on scope",
   },
   {
+    id: "workflow",
     category: "microsoft",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-7 h-7" aria-hidden>
@@ -72,21 +55,9 @@ const services: ServiceData[] = [
         <path d="M4.93 4.93l4.24 4.24m5.66 5.66l4.24 4.24M4.93 19.07l4.24-4.24m5.66-5.66l4.24-4.24" />
       </svg>
     ),
-    name: "Workflow & Approval Automation",
-    shortDesc: "Power Automate flows that eliminate manual processes and accelerate approvals.",
-    fullDesc:
-      "Eliminate email-chain approvals and manual tracking. We map your processes and build automated workflows with full audit trails, notifications, and SLA tracking using Power Automate and Dataverse.\n\nWhether it's expense approvals, onboarding workflows, or procurement chains, we replace manual handoffs with reliable, auditable automation that your compliance team will love.",
-    includes: [
-      "Process mapping",
-      "Automated approval flows",
-      "SharePoint / Dataverse integration",
-      "Notifications and SLA tracking",
-      "Admin documentation",
-    ],
-    forWhom: "Operations, HR, Finance, IT departments",
-    timeline: "2–12 weeks depending on complexity",
   },
   {
+    id: "powerbi-rescue",
     category: "microsoft",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-7 h-7" aria-hidden>
@@ -94,20 +65,9 @@ const services: ServiceData[] = [
         <path d="M14 2v6h6M8 13h8M8 17h4" />
       </svg>
     ),
-    name: "Power BI / Excel Rescue",
-    shortDesc: "Fix broken reports, optimize slow models, and migrate legacy Excel workflows.",
-    fullDesc:
-      "Your existing reports are slow, broken, or nobody trusts the numbers. We diagnose the root cause, refactor the data model, optimize DAX, fix refresh issues, and hand back a performant, documented solution.\n\nWe've rescued dashboards that took 45 minutes to refresh and turned them into sub-minute experiences. If your team has lost faith in the data, we restore it.",
-    includes: [
-      "Performance diagnosis",
-      "Model and DAX refactoring",
-      "Refresh optimization",
-      "Usage documentation",
-    ],
-    forWhom: "Teams with broken or slow existing Power BI / massive Excel",
-    timeline: "1–5 weeks",
   },
   {
+    id: "coe",
     category: "microsoft",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-7 h-7" aria-hidden>
@@ -115,114 +75,9 @@ const services: ServiceData[] = [
         <path d="M9 12l2 2 4-4" />
       </svg>
     ),
-    name: "Power Platform CoE & Governance",
-    shortDesc: "Center of Excellence setup with DLP policies, environment strategy, and monitoring.",
-    fullDesc:
-      "Prevent shadow IT chaos. We design and implement a Center of Excellence framework so your organization can scale Power Platform adoption safely — with proper environments, security policies, and citizen-developer guardrails.\n\nFrom DLP policies to ALM pipelines, we put the scaffolding in place that lets innovation happen without exposing your organization to risk.",
-    includes: [
-      "Environment strategy",
-      "DLP policies",
-      "ALM / pipeline setup",
-      "Monitoring dashboards",
-      "Citizen-developer policy",
-      "Admin training",
-    ],
-    forWhom: "CIOs, IT governance, regulated industries",
-    timeline: "4–14 weeks",
   },
   {
-    category: "data",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-7 h-7" aria-hidden>
-        <path d="M2 20h20M5 20V8l7-5 7 5v12" />
-        <rect x="9" y="12" width="6" height="8" />
-      </svg>
-    ),
-    name: "Azure Data Pipelines",
-    shortDesc: "End-to-end data engineering on Azure: ingestion, transformation, and warehousing.",
-    fullDesc:
-      "Connect siloed data sources into a reliable, governed data platform. We build production-grade pipelines using Azure Data Factory, Synapse, or Fabric — with monitoring, CI/CD, and documentation.\n\nWhether you need a lakehouse, a star-schema warehouse, or a hybrid approach, we architect and deliver pipelines that run unattended and alert you before problems become outages.",
-    includes: [
-      "Pipeline architecture design",
-      "ADF / Synapse / Fabric implementation",
-      "Lakehouse / warehouse pattern",
-      "Monitoring and alerting",
-      "Basic CI/CD",
-    ],
-    forWhom: "Data engineering teams, IT departments",
-    timeline: "6 weeks – 6 months",
-  },
-  {
-    category: "data",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-7 h-7" aria-hidden>
-        <path d="M12 2L2 7l10 5 10-5-10-5Z" />
-        <path d="M2 12l10 5 10-5" />
-        <path d="M2 17l10 5 10-5" />
-      </svg>
-    ),
-    name: "Databricks Lakehouse Analytics",
-    shortDesc: "Unified data engineering, analytics, and ML on Azure Databricks with Delta Lake.",
-    fullDesc:
-      "Combine data engineering, data science, and business analytics on a single, open platform. We design and implement Databricks lakehouses on Azure — with medallion architecture, Unity Catalog governance, and optimized Spark jobs that turn raw data into trusted insights.\n\nWhether you need batch pipelines, streaming analytics, or ML model training at scale, we architect solutions that grow with your data volumes and keep costs predictable.",
-    includes: [
-      "Lakehouse architecture design (Bronze / Silver / Gold)",
-      "Delta Lake implementation",
-      "Spark job development and optimization",
-      "Unity Catalog governance and access control",
-      "ML workflow setup with MLflow",
-      "Cost management and cluster optimization",
-    ],
-    forWhom: "Data engineering teams, analytics organizations, companies with large data volumes",
-    timeline: "6–20 weeks",
-  },
-  {
-    category: "data",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-7 h-7" aria-hidden>
-        <path d="M12 2v20M17 4.5l-5 3-5-3M7 19.5l5-3 5 3" />
-        <path d="M2 12h20M4.5 7l3 5-3 5M19.5 7l-3 5 3 5" />
-      </svg>
-    ),
-    name: "Snowflake Data Cloud",
-    shortDesc: "Scalable cloud data warehousing with near-zero maintenance and instant elasticity.",
-    fullDesc:
-      "Get a modern data warehouse that scales compute and storage independently, shares data securely across teams or partners, and requires almost no tuning. We design Snowflake environments with proper data modeling, automated ingestion via Snowpipe, and cost controls that prevent bill surprises.\n\nIdeal for organizations that want enterprise-grade analytics without the complexity of traditional database administration, or need to share governed datasets across business units and external partners.",
-    includes: [
-      "Snowflake architecture and environment setup",
-      "Dimensional data modeling",
-      "Snowpipe automated ingestion",
-      "Data sharing and marketplace integration",
-      "Role-based access and governance",
-      "Cost optimization and resource monitoring",
-    ],
-    forWhom: "Analytics teams, multi-cloud organizations, companies needing scalable warehousing",
-    timeline: "4–16 weeks",
-  },
-  {
-    category: "data",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-7 h-7" aria-hidden>
-        <path d="M22 12h-6l-2 3h-4l-2-3H2" />
-        <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11Z" />
-      </svg>
-    ),
-    name: "Data Ingestion & Integration",
-    shortDesc: "Connect every data source into one governed platform with reliable ETL/ELT pipelines.",
-    fullDesc:
-      "Your data lives in dozens of places — SaaS applications, databases, APIs, flat files, and spreadsheets. We build automated ingestion pipelines that pull data from every source, apply quality checks, transform it into analysis-ready formats, and land it in your warehouse or lakehouse on schedule.\n\nEvery pipeline includes error handling, retry logic, data lineage tracking, and alerting so you know immediately when something needs attention — before downstream reports break.",
-    includes: [
-      "Source connectivity assessment and mapping",
-      "ETL / ELT pipeline development",
-      "Data quality checks and validation rules",
-      "Orchestration and scheduling",
-      "Error handling and alerting",
-      "Data lineage and documentation",
-    ],
-    forWhom: "Data teams connecting SaaS, databases, APIs, files, and legacy sources",
-    timeline: "4–12 weeks",
-  },
-  {
+    id: "copilot",
     category: "microsoft",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-7 h-7" aria-hidden>
@@ -230,21 +85,9 @@ const services: ServiceData[] = [
         <circle cx="12" cy="9" r="2" />
       </svg>
     ),
-    name: "Copilot & AI Readiness",
-    shortDesc: "Prepare your organization for Microsoft 365 Copilot with data hygiene and adoption.",
-    fullDesc:
-      "Before deploying Microsoft Copilot or AI Builder, we assess your security posture, data residency requirements, and organizational readiness — then design a safe pilot roadmap so AI delivers value without risk.\n\nWe help you navigate sensitivity labels, data residency for UAE/Saudi/EU regulations, and identify the pilot use-cases where Copilot will deliver the fastest, safest ROI.",
-    includes: [
-      "Security and data residency checklist",
-      "Sensitivity label review",
-      "Pilot use-case identification",
-      "Copilot / AI Builder roadmap",
-      "Implementation recommendations",
-    ],
-    forWhom: "Innovation teams, digital transformation leads, UAE/Saudi/EU-regulated firms",
-    timeline: "2–8 weeks",
   },
   {
+    id: "power-apps",
     category: "microsoft",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-7 h-7" aria-hidden>
@@ -254,22 +97,9 @@ const services: ServiceData[] = [
         <circle cx="12" cy="10" r="1" fill="currentColor" />
       </svg>
     ),
-    name: "Custom Power Apps",
-    shortDesc: "Bespoke canvas and model-driven apps tailored to your unique business processes.",
-    fullDesc:
-      "Replace spreadsheet-driven operations with purpose-built business applications. We design and develop Canvas or Model-driven apps with proper data architecture, role-based access, and mobile support.\n\nFrom intake forms to full-featured line-of-business apps, we build solutions that your team actually wants to use — with Dataverse under the hood for enterprise-grade reliability.",
-    includes: [
-      "App design and prototyping",
-      "Canvas or Model-driven development",
-      "Dataverse integration",
-      "Role-based security",
-      "Mobile optimization",
-      "Admin documentation",
-    ],
-    forWhom: "Line-of-business managers, operations teams",
-    timeline: "4–12 weeks",
   },
   {
+    id: "training",
     category: "microsoft",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-7 h-7" aria-hidden>
@@ -278,20 +108,9 @@ const services: ServiceData[] = [
         <path d="M8 7h8M8 11h6" />
       </svg>
     ),
-    name: "Corporate Training",
-    shortDesc: "Hands-on workshops for Power BI, Power Apps, and Power Automate for your team.",
-    fullDesc:
-      "Ensure your investment in Microsoft tools actually sticks. We deliver hands-on workshops for analysts, citizen developers, and executives — customized to your data and real business scenarios.\n\nNo generic slide decks. Every lab uses your actual data and business context so participants leave ready to apply what they learned on Monday morning.",
-    includes: [
-      "Customized curriculum",
-      "Hands-on labs with your data",
-      "Instructor-led sessions (virtual or on-site)",
-      "Post-training reference materials",
-    ],
-    forWhom: "HR L&D, IT enablement teams",
-    timeline: "1–5 days per cohort",
   },
   {
+    id: "retainer",
     category: "microsoft",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-7 h-7" aria-hidden>
@@ -299,22 +118,50 @@ const services: ServiceData[] = [
         <path d="M12 6v6l4 2" />
       </svg>
     ),
-    name: "Managed Support Retainer",
-    shortDesc: "Ongoing expert support with guaranteed response times and proactive monitoring.",
-    fullDesc:
-      "After go-live, keep your solutions healthy with ongoing monthly support. We handle enhancements, bug fixes, performance monitoring, and backlog grooming so your team can focus on the business.\n\nThink of it as having a senior Microsoft consultant on speed dial — without the overhead of a full-time hire. We proactively monitor, suggest improvements, and keep everything running smoothly.",
-    includes: [
-      "Monthly support hours",
-      "Report enhancements",
-      "Bug fixes",
-      "Refresh monitoring",
-      "Monthly health check",
-      "Backlog grooming",
-    ],
-    forWhom: "Post-project clients",
-    timeline: "Ongoing monthly",
   },
   {
+    id: "azure-pipelines",
+    category: "data",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-7 h-7" aria-hidden>
+        <path d="M2 20h20M5 20V8l7-5 7 5v12" />
+        <rect x="9" y="12" width="6" height="8" />
+      </svg>
+    ),
+  },
+  {
+    id: "databricks",
+    category: "data",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-7 h-7" aria-hidden>
+        <path d="M12 2L2 7l10 5 10-5-10-5Z" />
+        <path d="M2 12l10 5 10-5" />
+        <path d="M2 17l10 5 10-5" />
+      </svg>
+    ),
+  },
+  {
+    id: "snowflake",
+    category: "data",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-7 h-7" aria-hidden>
+        <path d="M12 2v20M17 4.5l-5 3-5-3M7 19.5l5-3 5 3" />
+        <path d="M2 12h20M4.5 7l3 5-3 5M19.5 7l-3 5 3 5" />
+      </svg>
+    ),
+  },
+  {
+    id: "ingestion",
+    category: "data",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-7 h-7" aria-hidden>
+        <path d="M22 12h-6l-2 3h-4l-2-3H2" />
+        <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11Z" />
+      </svg>
+    ),
+  },
+  {
+    id: "ml",
     category: "ai",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-7 h-7" aria-hidden>
@@ -323,22 +170,9 @@ const services: ServiceData[] = [
         <circle cx="19" cy="6" r="1.5" fill="currentColor" />
       </svg>
     ),
-    name: "Machine Learning & Predictive Analytics",
-    shortDesc: "Models that learn from your history to forecast demand, flag risk, and catch what people miss.",
-    fullDesc:
-      "Your data already holds the patterns that show what is likely to happen next. We turn those patterns into working prediction models — forecasting sales or enrollment, scoring churn and credit risk, detecting unusual transactions or operational issues — and surface the results where decisions are made, inside Power BI and your everyday apps.\n\nEvery model comes with plain-language explanations of what drives each prediction, accuracy tracking against real outcomes, and a retraining schedule, so the results stay trustworthy as your business changes.",
-    includes: [
-      "Use-case and data feasibility check",
-      "Model training on Azure Machine Learning or Microsoft Fabric",
-      "Forecasting, classification, and anomaly detection",
-      "Explainable results in Power BI or your apps",
-      "Accuracy monitoring and retraining schedule",
-      "Model documentation and handover",
-    ],
-    forWhom: "Finance, operations, sales, and risk teams with at least a year of historical data",
-    timeline: "6–14 weeks",
   },
   {
+    id: "applied-ai",
     category: "ai",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-7 h-7" aria-hidden>
@@ -347,22 +181,9 @@ const services: ServiceData[] = [
         <path d="M5 16l.6 1.4L7 18l-1.4.6L5 20l-.6-1.4L3 18l1.4-.6Z" />
       </svg>
     ),
-    name: "Applied AI & Intelligent Automation",
-    shortDesc: "Generative AI, document intelligence, and AI agents built into the way your teams already work.",
-    fullDesc:
-      "We put practical AI to work on the tasks that consume your team's day: reading invoices, contracts, and forms; answering questions from your own policies and documents; sorting incoming requests; and drafting replies for a person to approve. Solutions are built with Azure OpenAI, Azure AI services, AI Builder, and Copilot Studio inside your own Microsoft tenant, so your data stays yours.\n\nEvery solution keeps a human in the loop and launches with clear usage rules, cost controls, and ongoing quality checks — because an AI tool only creates value when people can trust what it produces.",
-    includes: [
-      "Document extraction for invoices, forms, and contracts",
-      "Knowledge assistants grounded in your own content",
-      "Custom AI agents with Copilot Studio",
-      "Human review steps and approval rules",
-      "AI usage policy, cost, and quality monitoring",
-      "Integration with Power Automate, Teams, and SharePoint",
-    ],
-    forWhom: "Operations, finance, HR, legal, and customer-service teams handling high volumes of documents or requests",
-    timeline: "4–12 weeks",
   },
   {
+    id: "legacy",
     category: "ai",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-7 h-7" aria-hidden>
@@ -372,22 +193,9 @@ const services: ServiceData[] = [
         <path d="M4 20.5v-5h5" />
       </svg>
     ),
-    name: "Legacy System Modernization",
-    shortDesc: "Move aging databases, spreadsheets, and on-premise tools onto a secure, modern Microsoft platform.",
-    fullDesc:
-      "Old Access databases, macro-heavy spreadsheets, on-premise SharePoint, and in-house systems nobody dares to touch still run critical parts of many organizations. We map what those systems really do, keep the logic that works, and rebuild them on Power Platform, Azure, Dataverse, or Microsoft Fabric — with clean data, proper security, and current vendor support.\n\nThe move happens in planned stages with data checks and a parallel run, so daily operations never stop. Old tools are switched off only once the new system has proven itself, and your team is trained before the change.",
-    includes: [
-      "Inventory and assessment of current systems",
-      "Target architecture and phased migration plan",
-      "Data cleanup, migration, and reconciliation",
-      "Rebuild on Power Platform, Azure, or Fabric",
-      "Parallel run and go-live support",
-      "Retirement plan for old systems and user training",
-    ],
-    forWhom: "Organizations relying on Access, legacy Excel/VBA, on-premise servers, or end-of-life applications",
-    timeline: "8–24 weeks depending on scope",
   },
   {
+    id: "website",
     category: "digital",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-7 h-7" aria-hidden>
@@ -395,22 +203,9 @@ const services: ServiceData[] = [
         <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
       </svg>
     ),
-    name: "Website & Web Application Development",
-    shortDesc: "Modern, conversion-focused websites and web apps — designed, built, and launched end to end.",
-    fullDesc:
-      "We design and develop professional websites and web applications that look premium, load fast, and convert visitors into customers. From marketing sites to enrollment platforms, dashboards, and customer portals — we ship production-ready digital products.\n\nOur builds include responsive design, secure backends, payment integrations where needed, and documentation so your team can operate confidently after launch.",
-    includes: [
-      "UX / UI design and brand-aligned layouts",
-      "Responsive website or web application development",
-      "Secure backend, forms, and integrations",
-      "CMS or admin workflows where required",
-      "Performance, SEO foundations, and launch support",
-      "Handover documentation and training",
-    ],
-    forWhom: "Businesses, academies, and organizations that need a polished digital presence or custom web product",
-    timeline: "4–16 weeks depending on scope",
   },
   {
+    id: "mobile",
     category: "digital",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-7 h-7" aria-hidden>
@@ -418,28 +213,8 @@ const services: ServiceData[] = [
         <path d="M11 18h2" />
       </svg>
     ),
-    name: "iOS & Android Mobile App Development",
-    shortDesc:
-      "iPhone, iPad, and Android apps — App Store live today; Android / Google Play available on request.",
-    fullDesc:
-      "We build mobile applications for iOS and Android that families and customers actually use — enrollment apps, training apps, client portals, and operational tools. Our shipped client work includes live iOS App Store products; Android and Google Play delivery is available as part of the same engagement when you need both platforms.\n\nApps can connect to your website, Firebase or secure backends, Stripe billing, messaging workflows, and analytics — so mobile becomes part of your business system, not a disconnected brochure.",
-    includes: [
-      "iOS (iPhone / iPad) development with App Store submission",
-      "Android development & Google Play available on request",
-      "Backend connectivity, auth, and secure data flows",
-      "Payments, enrollment, or training features as needed",
-      "Push notifications, App Clips, and platform features where relevant",
-      "QA, launch support, and post-release maintenance options",
-    ],
-    forWhom: "Education providers, service businesses, and organizations needing mobile products alongside web",
-    timeline: "6–20 weeks depending on platforms and features",
   },
 ];
-
-const microsoftServices = services.filter((s) => s.category === "microsoft");
-const aiServices = services.filter((s) => s.category === "ai");
-const dataServices = services.filter((s) => s.category === "data");
-const digitalServices = services.filter((s) => s.category === "digital");
 
 const cardVariants = {
   hidden: { opacity: 0, y: 60, rotateX: 12, scale: 0.92 },
@@ -463,6 +238,8 @@ function ServiceModal({
   service: ServiceData;
   onClose: () => void;
 }) {
+  const { t, home } = useI18n();
+  const ui = home.servicesUi;
   const titleId = useId();
 
   useEffect(() => {
@@ -508,7 +285,7 @@ function ServiceModal({
           type="button"
           onClick={onClose}
           className="absolute top-4 right-4 text-muted hover:text-white transition-colors p-1"
-          aria-label="Close"
+          aria-label={ui.closeLabel}
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
             <path d="M6 6l12 12M6 18L18 6" />
@@ -536,7 +313,7 @@ function ServiceModal({
               <path d="M9 12l2 2 4-4" />
               <circle cx="12" cy="12" r="10" />
             </svg>
-            What&apos;s Included
+            {ui.includesLabel}
           </h3>
           <ul className="space-y-2">
             {service.includes.map((item) => (
@@ -552,11 +329,11 @@ function ServiceModal({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
           <div className="bg-ink-navy/50 rounded-xl p-4">
-            <p className="text-copper text-xs tracking-wide uppercase mb-1.5">Who It&apos;s For</p>
+            <p className="text-copper text-xs tracking-wide uppercase mb-1.5">{ui.forWhomLabel}</p>
             <p className="text-white text-sm">{service.forWhom}</p>
           </div>
           <div className="bg-ink-navy/50 rounded-xl p-4">
-            <p className="text-copper text-xs tracking-wide uppercase mb-1.5">Typical Timeline</p>
+            <p className="text-copper text-xs tracking-wide uppercase mb-1.5">{ui.timelineLabel}</p>
             <p className="text-white text-sm">{service.timeline}</p>
           </div>
         </div>
@@ -566,7 +343,7 @@ function ServiceModal({
           onClick={onClose}
           className="block w-full text-center bg-copper hover:bg-copper/90 text-white px-8 py-3.5 rounded-lg font-medium tracking-wide transition-all hover:shadow-lg hover:shadow-copper/20"
         >
-          Email Us to Schedule
+          {t.contact.ctaPrimary}
         </a>
       </motion.div>
     </motion.div>
@@ -576,10 +353,12 @@ function ServiceModal({
 function ServiceCard({
   service,
   index,
+  learnMore,
   onOpen,
 }: {
   service: ServiceData;
   index: number;
+  learnMore: string;
   onOpen: () => void;
 }) {
   const onKeyDown = useCallback(
@@ -601,7 +380,7 @@ function ServiceCard({
       variants={cardVariants}
       role="button"
       tabIndex={0}
-      aria-label={`${service.name}. Learn more.`}
+      aria-label={`${service.name}. ${learnMore}`}
       onClick={onOpen}
       onKeyDown={onKeyDown}
       className="group relative bg-card-bg border border-white/5 rounded-xl p-6 hover:border-copper/30 transition-all duration-300 hover:shadow-[0_4px_30px_rgba(196,120,43,0.1)] flex flex-col cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2 focus-visible:ring-offset-ink-navy"
@@ -614,7 +393,7 @@ function ServiceCard({
       <p className="text-muted text-sm leading-relaxed mb-4 flex-1">{service.shortDesc}</p>
       <div className="flex items-center mt-auto pt-4 border-t border-white/5">
         <span className="text-copper text-sm font-medium group-hover:tracking-wider transition-all duration-300">
-          Learn More →
+          {learnMore}
         </span>
       </div>
     </motion.div>
@@ -622,13 +401,35 @@ function ServiceCard({
 }
 
 export default function ServicesSection() {
-  const { t } = useI18n();
-  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const { t, home } = useI18n();
+  const [selectedId, setSelectedId] = useState<ServiceCardId | null>(null);
 
-  const openByName = (name: string) => {
-    const idx = services.findIndex((s) => s.name === name);
-    if (idx >= 0) setSelectedIndex(idx);
-  };
+  const services = useMemo<ServiceData[]>(
+    () =>
+      SERVICE_META.map((meta) => ({
+        ...meta,
+        ...home.serviceCards[meta.id],
+      })),
+    [home.serviceCards]
+  );
+
+  const microsoftServices = useMemo(
+    () => services.filter((s) => s.category === "microsoft"),
+    [services]
+  );
+  const dataServices = useMemo(() => services.filter((s) => s.category === "data"), [services]);
+  const aiServices = useMemo(() => services.filter((s) => s.category === "ai"), [services]);
+  const digitalServices = useMemo(
+    () => services.filter((s) => s.category === "digital"),
+    [services]
+  );
+
+  const selectedService = useMemo(
+    () => (selectedId ? services.find((s) => s.id === selectedId) : undefined),
+    [services, selectedId]
+  );
+
+  const learnMore = home.servicesUi.learnMore;
 
   return (
     <section id="services" className="relative py-20 sm:py-28 bg-ink-navy overflow-hidden">
@@ -679,10 +480,11 @@ export default function ServicesSection() {
           >
             {microsoftServices.map((service, i) => (
               <ServiceCard
-                key={service.name}
+                key={service.id}
                 service={service}
                 index={i}
-                onOpen={() => openByName(service.name)}
+                learnMore={learnMore}
+                onOpen={() => setSelectedId(service.id)}
               />
             ))}
           </div>
@@ -699,10 +501,11 @@ export default function ServicesSection() {
           >
             {dataServices.map((service, i) => (
               <ServiceCard
-                key={service.name}
+                key={service.id}
                 service={service}
                 index={i}
-                onOpen={() => openByName(service.name)}
+                learnMore={learnMore}
+                onOpen={() => setSelectedId(service.id)}
               />
             ))}
           </div>
@@ -719,10 +522,11 @@ export default function ServicesSection() {
           >
             {aiServices.map((service, i) => (
               <ServiceCard
-                key={service.name}
+                key={service.id}
                 service={service}
                 index={i}
-                onOpen={() => openByName(service.name)}
+                learnMore={learnMore}
+                onOpen={() => setSelectedId(service.id)}
               />
             ))}
           </div>
@@ -739,10 +543,11 @@ export default function ServicesSection() {
           >
             {digitalServices.map((service, i) => (
               <ServiceCard
-                key={service.name}
+                key={service.id}
                 service={service}
                 index={i}
-                onOpen={() => openByName(service.name)}
+                learnMore={learnMore}
+                onOpen={() => setSelectedId(service.id)}
               />
             ))}
           </div>
@@ -750,11 +555,8 @@ export default function ServicesSection() {
       </div>
 
       <AnimatePresence>
-        {selectedIndex !== null && (
-          <ServiceModal
-            service={services[selectedIndex]}
-            onClose={() => setSelectedIndex(null)}
-          />
+        {selectedService && (
+          <ServiceModal service={selectedService} onClose={() => setSelectedId(null)} />
         )}
       </AnimatePresence>
     </section>
