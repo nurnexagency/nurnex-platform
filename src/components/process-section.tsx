@@ -7,7 +7,7 @@ import { useI18n } from "@/lib/i18n/LanguageProvider";
 
 const phaseIcons: ReactNode[] = [
   (
-      <svg viewBox="0 0 32 32" fill="none" className="w-full h-full">
+      <svg key="phase-icon-1" viewBox="0 0 32 32" fill="none" className="w-full h-full">
         <circle cx="16" cy="10" r="5" stroke="#C4782B" strokeWidth="1.5" fill="none" />
         <path d="M6 28c0-5.523 4.477-10 10-10s10 4.477 10 10" stroke="#C4782B" strokeWidth="1.5" fill="none" />
         <circle cx="26" cy="8" r="3" stroke="#C4782B" strokeWidth="1" fill="none" opacity="0.5" />
@@ -15,7 +15,7 @@ const phaseIcons: ReactNode[] = [
       </svg>
   ),
   (
-    <svg viewBox="0 0 32 32" fill="none" className="w-full h-full">
+    <svg key="phase-icon-2" viewBox="0 0 32 32" fill="none" className="w-full h-full">
         <circle cx="16" cy="16" r="10" stroke="#C4782B" strokeWidth="1.5" fill="none" />
         <circle cx="16" cy="16" r="4" stroke="#C4782B" strokeWidth="1" fill="none" />
         <line x1="16" y1="6" x2="16" y2="2" stroke="#C4782B" strokeWidth="1.5" />
@@ -25,7 +25,7 @@ const phaseIcons: ReactNode[] = [
       </svg>
   ),
   (
-    <svg viewBox="0 0 32 32" fill="none" className="w-full h-full">
+    <svg key="phase-icon-3" viewBox="0 0 32 32" fill="none" className="w-full h-full">
         <rect x="5" y="3" width="22" height="26" rx="2" stroke="#C4782B" strokeWidth="1.5" fill="none" />
         <line x1="10" y1="10" x2="22" y2="10" stroke="#C4782B" strokeWidth="1" opacity="0.6" />
         <line x1="10" y1="14" x2="22" y2="14" stroke="#C4782B" strokeWidth="1" opacity="0.6" />
@@ -34,7 +34,7 @@ const phaseIcons: ReactNode[] = [
       </svg>
   ),
   (
-    <svg viewBox="0 0 32 32" fill="none" className="w-full h-full">
+    <svg key="phase-icon-4" viewBox="0 0 32 32" fill="none" className="w-full h-full">
         <rect x="3" y="6" width="26" height="20" rx="2" stroke="#C4782B" strokeWidth="1.5" fill="none" />
         <line x1="3" y1="12" x2="29" y2="12" stroke="#C4782B" strokeWidth="1" opacity="0.4" />
         <rect x="6" y="15" width="5" height="3" rx="0.5" fill="#C4782B" opacity="0.5" />
@@ -45,14 +45,14 @@ const phaseIcons: ReactNode[] = [
       </svg>
   ),
   (
-    <svg viewBox="0 0 32 32" fill="none" className="w-full h-full">
+    <svg key="phase-icon-5" viewBox="0 0 32 32" fill="none" className="w-full h-full">
         <path d="M8 16l4 4 8-8" stroke="#C4782B" strokeWidth="2" />
         <circle cx="16" cy="16" r="13" stroke="#C4782B" strokeWidth="1.5" fill="none" />
         <path d="M16 3v3M16 26v3M3 16h3M26 16h3" stroke="#C4782B" strokeWidth="1" opacity="0.3" />
       </svg>
   ),
   (
-    <svg viewBox="0 0 32 32" fill="none" className="w-full h-full">
+    <svg key="phase-icon-6" viewBox="0 0 32 32" fill="none" className="w-full h-full">
         <circle cx="16" cy="16" r="12" stroke="#C4782B" strokeWidth="1.5" fill="none" />
         <path d="M16 8v8l5 3" stroke="#C4782B" strokeWidth="1.5" />
         <circle cx="16" cy="16" r="2" fill="#C4782B" />

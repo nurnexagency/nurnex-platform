@@ -6,12 +6,13 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useState,
+  useSyncExternalStore,
 } from "react";
 import { dictionaries, LOCALES, type Dict, type Locale } from "./dictionaries";
 import { homepage, type HomeDict } from "./homepage";
 
 const STORAGE_KEY = "nurnex-locale";
+const LOCALE_EVENT = "nurnex-locale";
 
 type Ctx = {
   locale: Locale;
@@ -27,25 +28,35 @@ function isLocale(v: string | null): v is Locale {
   return !!v && ["en", "az", "ru", "tr", "ar", "de", "es"].includes(v);
 }
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("en");
+function readLocale(): Locale {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (isLocale(saved)) return saved;
+  } catch {
+    /* ignore */
+  }
+  return "en";
+}
 
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (isLocale(saved)) setLocaleState(saved);
-    } catch {
-      /* ignore */
-    }
-  }, []);
+function subscribeLocale(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  window.addEventListener(LOCALE_EVENT, onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(LOCALE_EVENT, onChange);
+  };
+}
+
+export function LanguageProvider({ children }: { children: React.ReactNode }) {
+  const locale = useSyncExternalStore(subscribeLocale, readLocale, () => "en" as Locale);
 
   const setLocale = useCallback((next: Locale) => {
-    setLocaleState(next);
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {
       /* ignore */
     }
+    window.dispatchEvent(new Event(LOCALE_EVENT));
   }, []);
 
   const dir = LOCALES.find((l) => l.code === locale)?.dir ?? "ltr";
