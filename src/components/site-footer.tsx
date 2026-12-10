@@ -12,11 +12,11 @@ export default function SiteFooter() {
 
   const navLinks = [
     { label: t.nav.services, href: "/#services" },
-    { label: t.nav.work, href: "/#work" },
-    { label: t.nav.process, href: "/#process" },
+    { label: t.nav.products, href: "/demos" },
+    { label: t.nav.bootcamp, href: "/bootcamp" },
     { label: t.nav.about, href: "/#about" },
     { label: t.nav.regions, href: "/#regions" },
-    { label: "Ambassadors", href: "/#ambassadors" },
+    { label: t.nav.servicesAmbassador, href: "/#ambassadors" },
     { label: t.nav.contact, href: "/#contact" },
     { label: "Partner Portal", href: "https://portal.nurnex.com" },
   ];

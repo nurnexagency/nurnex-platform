@@ -11,6 +11,21 @@ export const LOCALES: { code: Locale; label: string; native: string; dir: "ltr" 
 export type Dict = {
   nav: {
     services: string;
+    servicesDeliver: string;
+    servicesDeliverHint: string;
+    servicesProcess: string;
+    servicesProcessHint: string;
+    servicesWhy: string;
+    servicesWhyHint: string;
+    servicesClients: string;
+    servicesClientsHint: string;
+    servicesAmbassador: string;
+    servicesAmbassadorHint: string;
+    products: string;
+    productsDemos: string;
+    productsDemosHint: string;
+    productsWork: string;
+    productsWorkHint: string;
     demos: string;
     bootcamp: string;
     bootcampFull: string;
@@ -66,6 +81,21 @@ export type Dict = {
 const en: Dict = {
   nav: {
     services: "Services",
+    servicesDeliver: "What We Deliver",
+    servicesDeliverHint: "Microsoft, data, AI, and digital products",
+    servicesProcess: "Our Process with Clients",
+    servicesProcessHint: "Six-phase methodology from intake to support",
+    servicesWhy: "Why Nurnex",
+    servicesWhyHint: "Our edge, hubs, and delivery model",
+    servicesClients: "Sample Clients Lists",
+    servicesClientsHint: "Selected digital products & Microsoft delivery",
+    servicesAmbassador: "Become a Nurnex Ambassador",
+    servicesAmbassadorHint: "Represent Nurnex locally and open doors",
+    products: "Products",
+    productsDemos: "Demos",
+    productsDemosHint: "Interactive Power BI, apps, and AI samples",
+    productsWork: "Work",
+    productsWorkHint: "Live products and Microsoft delivery",
     demos: "Demos",
     bootcamp: "Bootcamp",
     bootcampFull: "6-Month Bootcamp",
@@ -121,6 +151,21 @@ const en: Dict = {
 const az: Dict = {
   nav: {
     services: "Xidmətlər",
+    servicesDeliver: "Nə təqdim edirik",
+    servicesDeliverHint: "Microsoft, data, AI və rəqəmsal məhsullar",
+    servicesProcess: "Müştərilərlə prosesimiz",
+    servicesProcessHint: "Qəbuldan dəstəyə altı mərhələli metodologiya",
+    servicesWhy: "Niyə Nurnex",
+    servicesWhyHint: "Üstünlüyümüz, hublar və çatdırılma modeli",
+    servicesClients: "Nümunə müştəri siyahısı",
+    servicesClientsHint: "Seçilmiş rəqəmsal məhsullar və Microsoft çatdırılması",
+    servicesAmbassador: "Nurnex Ambassadörü olun",
+    servicesAmbassadorHint: "Yerli təmsilçi olun və qapılar açın",
+    products: "Məhsullar",
+    productsDemos: "Demolar",
+    productsDemosHint: "Interaktiv Power BI, app və AI nümunələri",
+    productsWork: "İşlər",
+    productsWorkHint: "Canlı məhsullar və Microsoft çatdırılması",
     demos: "Demolar",
     bootcamp: "Bootcamp",
     bootcampFull: "6 aylıq Bootcamp",
@@ -176,6 +221,21 @@ const az: Dict = {
 const ru: Dict = {
   nav: {
     services: "Услуги",
+    servicesDeliver: "Что мы делаем",
+    servicesDeliverHint: "Microsoft, данные, ИИ и цифровые продукты",
+    servicesProcess: "Наш процесс с клиентами",
+    servicesProcessHint: "Шесть этапов — от заявки до поддержки",
+    servicesWhy: "Почему Nurnex",
+    servicesWhyHint: "Наши преимущества, хабы и модель поставки",
+    servicesClients: "Примеры клиентов",
+    servicesClientsHint: "Цифровые продукты и Microsoft-поставка",
+    servicesAmbassador: "Стать амбассадором Nurnex",
+    servicesAmbassadorHint: "Представляйте Nurnex локально и открывайте двери",
+    products: "Продукты",
+    productsDemos: "Демо",
+    productsDemosHint: "Интерактивные Power BI, приложения и ИИ",
+    productsWork: "Проекты",
+    productsWorkHint: "Живые продукты и Microsoft-поставка",
     demos: "Демо",
     bootcamp: "Bootcamp",
     bootcampFull: "6-месячный Bootcamp",
@@ -231,6 +291,21 @@ const ru: Dict = {
 const tr: Dict = {
   nav: {
     services: "Hizmetler",
+    servicesDeliver: "Neler sunuyoruz",
+    servicesDeliverHint: "Microsoft, veri, YZ ve dijital ürünler",
+    servicesProcess: "Müşterilerle sürecimiz",
+    servicesProcessHint: "Başvurudan desteğe altı aşamalı yöntem",
+    servicesWhy: "Neden Nurnex",
+    servicesWhyHint: "Avantajımız, hub’lar ve teslim modeli",
+    servicesClients: "Örnek müşteri listeleri",
+    servicesClientsHint: "Seçili dijital ürünler ve Microsoft teslimi",
+    servicesAmbassador: "Nurnex Elçisi olun",
+    servicesAmbassadorHint: "Yerelde temsil edin ve kapılar açın",
+    products: "Ürünler",
+    productsDemos: "Demolar",
+    productsDemosHint: "Etkileşimli Power BI, uygulamalar ve YZ",
+    productsWork: "İşler",
+    productsWorkHint: "Canlı ürünler ve Microsoft teslimi",
     demos: "Demolar",
     bootcamp: "Bootcamp",
     bootcampFull: "6 Aylık Bootcamp",
@@ -286,6 +361,21 @@ const tr: Dict = {
 const ar: Dict = {
   nav: {
     services: "الخدمات",
+    servicesDeliver: "ماذا نقدّم",
+    servicesDeliverHint: "Microsoft والبيانات والذكاء الاصطناعي والمنتجات الرقمية",
+    servicesProcess: "عمليتنا مع العملاء",
+    servicesProcessHint: "منهجية من ست مراحل من الاستقبال إلى الدعم",
+    servicesWhy: "لماذا Nurnex",
+    servicesWhyHint: "ميزتنا والمراكز ونموذج التسليم",
+    servicesClients: "قوائم عملاء نموذجية",
+    servicesClientsHint: "منتجات رقمية مختارة وتسليم Microsoft",
+    servicesAmbassador: "كن سفير Nurnex",
+    servicesAmbassadorHint: "مثّلنا محليًا وافتح الأبواب",
+    products: "المنتجات",
+    productsDemos: "العروض",
+    productsDemosHint: "عينات تفاعلية لـ Power BI والتطبيقات والذكاء الاصطناعي",
+    productsWork: "أعمالنا",
+    productsWorkHint: "منتجات حية وتسليم Microsoft",
     demos: "العروض",
     bootcamp: "المعسكر",
     bootcampFull: "معسكر 6 أشهر",

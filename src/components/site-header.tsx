@@ -7,27 +7,72 @@ import Link from "next/link";
 import LanguageSwitcher from "@/components/language-switcher";
 import { useI18n } from "@/lib/i18n/LanguageProvider";
 
+type NavChild = { label: string; href: string; hint: string };
 type NavItem =
-  | { label: string; href: string; children?: undefined }
-  | {
-      label: string;
-      href: string;
-      children: { label: string; href: string; hint: string }[];
-    };
+  | { id: string; label: string; href: string; children?: undefined }
+  | { id: string; label: string; href: string; children: NavChild[] };
 
 export default function SiteHeader() {
   const { t } = useI18n();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [bootcampOpen, setBootcampOpen] = useState(false);
-  const [mobileBootcampOpen, setMobileBootcampOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [mobileOpenMenu, setMobileOpenMenu] = useState<string | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
 
   const navItems: NavItem[] = [
-    { label: t.nav.services, href: "/#services" },
-    { label: t.nav.demos, href: "/demos" },
     {
+      id: "services",
+      label: t.nav.services,
+      href: "/#services",
+      children: [
+        {
+          label: t.nav.servicesDeliver,
+          href: "/#services",
+          hint: t.nav.servicesDeliverHint,
+        },
+        {
+          label: t.nav.servicesProcess,
+          href: "/#process",
+          hint: t.nav.servicesProcessHint,
+        },
+        {
+          label: t.nav.servicesWhy,
+          href: "/#about",
+          hint: t.nav.servicesWhyHint,
+        },
+        {
+          label: t.nav.servicesClients,
+          href: "/#work",
+          hint: t.nav.servicesClientsHint,
+        },
+        {
+          label: t.nav.servicesAmbassador,
+          href: "/#ambassadors",
+          hint: t.nav.servicesAmbassadorHint,
+        },
+      ],
+    },
+    {
+      id: "products",
+      label: t.nav.products,
+      href: "/demos",
+      children: [
+        {
+          label: t.nav.productsDemos,
+          href: "/demos",
+          hint: t.nav.productsDemosHint,
+        },
+        {
+          label: t.nav.productsWork,
+          href: "/#work",
+          hint: t.nav.productsWorkHint,
+        },
+      ],
+    },
+    {
+      id: "bootcamp",
       label: t.nav.bootcamp,
       href: "/bootcamp",
       children: [
@@ -43,19 +88,17 @@ export default function SiteHeader() {
         },
       ],
     },
-    { label: t.nav.work, href: "/#work" },
-    { label: t.nav.process, href: "/#process" },
-    { label: t.nav.about, href: "/#about" },
-    { label: t.nav.contact, href: "/#contact" },
+    { id: "about", label: t.nav.about, href: "/#about" },
+    { id: "contact", label: t.nav.contact, href: "/#contact" },
   ];
 
-  const openBootcamp = () => {
+  const openDropdown = (id: string) => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
-    setBootcampOpen(true);
+    setOpenMenu(id);
   };
-  const scheduleCloseBootcamp = () => {
+  const scheduleCloseDropdown = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
-    closeTimer.current = setTimeout(() => setBootcampOpen(false), 140);
+    closeTimer.current = setTimeout(() => setOpenMenu(null), 140);
   };
 
   return (
@@ -99,18 +142,18 @@ export default function SiteHeader() {
               {navItems.map((item) =>
                 item.children ? (
                   <div
-                    key={item.label}
+                    key={item.id}
                     className="relative"
-                    onMouseEnter={openBootcamp}
-                    onMouseLeave={scheduleCloseBootcamp}
+                    onMouseEnter={() => openDropdown(item.id)}
+                    onMouseLeave={scheduleCloseDropdown}
                   >
                     <button
                       type="button"
                       className="inline-flex items-center gap-1 text-muted hover:text-white transition-colors text-sm tracking-wide"
-                      aria-expanded={bootcampOpen}
+                      aria-expanded={openMenu === item.id}
                       aria-haspopup="menu"
-                      onFocus={openBootcamp}
-                      onClick={() => setBootcampOpen((v) => !v)}
+                      onFocus={() => openDropdown(item.id)}
+                      onClick={() => setOpenMenu((v) => (v === item.id ? null : item.id))}
                     >
                       {item.label}
                       <svg
@@ -120,7 +163,7 @@ export default function SiteHeader() {
                         fill="none"
                         stroke="currentColor"
                         strokeWidth="2"
-                        className={`transition-transform ${bootcampOpen ? "rotate-180" : ""}`}
+                        className={`transition-transform ${openMenu === item.id ? "rotate-180" : ""}`}
                         aria-hidden
                       >
                         <path d="M6 9l6 6 6-6" />
@@ -128,7 +171,7 @@ export default function SiteHeader() {
                     </button>
 
                     <AnimatePresence>
-                      {bootcampOpen && (
+                      {openMenu === item.id && (
                         <motion.div
                           initial={{ opacity: 0, y: 8 }}
                           animate={{ opacity: 1, y: 0 }}
@@ -136,16 +179,20 @@ export default function SiteHeader() {
                           transition={{ duration: 0.16 }}
                           role="menu"
                           className="absolute left-1/2 -translate-x-1/2 top-full pt-3 z-[70]"
-                          onMouseEnter={openBootcamp}
-                          onMouseLeave={scheduleCloseBootcamp}
+                          onMouseEnter={() => openDropdown(item.id)}
+                          onMouseLeave={scheduleCloseDropdown}
                         >
-                          <div className="w-80 rounded-xl border border-white/10 bg-ink-navy shadow-2xl shadow-black/50 overflow-hidden">
+                          <div
+                            className={`${
+                              item.children.length > 3 ? "w-[22rem]" : "w-80"
+                            } rounded-xl border border-white/10 bg-ink-navy shadow-2xl shadow-black/50 overflow-hidden`}
+                          >
                             {item.children.map((child) => (
                               <Link
-                                key={child.href}
+                                key={`${item.id}-${child.href}-${child.label}`}
                                 href={child.href}
                                 role="menuitem"
-                                onClick={() => setBootcampOpen(false)}
+                                onClick={() => setOpenMenu(null)}
                                 className="block px-4 py-3.5 border-b border-white/5 last:border-b-0 hover:bg-copper/10 transition-colors"
                               >
                                 <span className="block text-sm font-semibold text-white">{child.label}</span>
@@ -159,7 +206,7 @@ export default function SiteHeader() {
                   </div>
                 ) : (
                   <Link
-                    key={item.href}
+                    key={item.id}
                     href={item.href}
                     className="text-muted hover:text-white transition-colors text-sm tracking-wide"
                   >
@@ -178,17 +225,17 @@ export default function SiteHeader() {
 
             <div className="lg:hidden flex items-center gap-2">
               <LanguageSwitcher compact />
-            <button
-              type="button"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              className="text-white p-2"
-              aria-label="Toggle menu"
-              aria-expanded={mobileOpen}
-            >
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                {mobileOpen ? <path d="M6 6l12 12M6 18L18 6" /> : <path d="M3 6h18M3 12h18M3 18h18" />}
-              </svg>
-            </button>
+              <button
+                type="button"
+                onClick={() => setMobileOpen(!mobileOpen)}
+                className="text-white p-2"
+                aria-label="Toggle menu"
+                aria-expanded={mobileOpen}
+              >
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  {mobileOpen ? <path d="M6 6l12 12M6 18L18 6" /> : <path d="M3 6h18M3 12h18M3 18h18" />}
+                </svg>
+              </button>
             </div>
           </div>
         </div>
@@ -204,12 +251,14 @@ export default function SiteHeader() {
               <nav className="flex flex-col px-4 py-4 gap-1">
                 {navItems.map((item) =>
                   item.children ? (
-                    <div key={item.label} className="py-1">
+                    <div key={item.id} className="py-1">
                       <button
                         type="button"
-                        onClick={() => setMobileBootcampOpen((v) => !v)}
+                        onClick={() =>
+                          setMobileOpenMenu((v) => (v === item.id ? null : item.id))
+                        }
                         className="w-full flex items-center justify-between text-muted hover:text-white transition-colors py-2 text-sm tracking-wide"
-                        aria-expanded={mobileBootcampOpen}
+                        aria-expanded={mobileOpenMenu === item.id}
                       >
                         {item.label}
                         <svg
@@ -219,14 +268,14 @@ export default function SiteHeader() {
                           fill="none"
                           stroke="currentColor"
                           strokeWidth="2"
-                          className={`transition-transform ${mobileBootcampOpen ? "rotate-180" : ""}`}
+                          className={`transition-transform ${mobileOpenMenu === item.id ? "rotate-180" : ""}`}
                           aria-hidden
                         >
                           <path d="M6 9l6 6 6-6" />
                         </svg>
                       </button>
                       <AnimatePresence>
-                        {mobileBootcampOpen && (
+                        {mobileOpenMenu === item.id && (
                           <motion.div
                             initial={{ opacity: 0, height: 0 }}
                             animate={{ opacity: 1, height: "auto" }}
@@ -235,7 +284,7 @@ export default function SiteHeader() {
                           >
                             {item.children.map((child) => (
                               <Link
-                                key={child.href}
+                                key={`${item.id}-m-${child.href}-${child.label}`}
                                 href={child.href}
                                 onClick={() => setMobileOpen(false)}
                                 className="block py-2.5"
@@ -250,7 +299,7 @@ export default function SiteHeader() {
                     </div>
                   ) : (
                     <Link
-                      key={item.href}
+                      key={item.id}
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
                       className="text-muted hover:text-white transition-colors py-2 text-sm tracking-wide"
